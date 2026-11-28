@@ -709,7 +709,7 @@
 
             } else {
 
-                account.href = "login.html";
+                account.href = "customer-account.html";
 
                 account.title = "Login or Sign Up";
             }
@@ -718,7 +718,7 @@
 
             console.error("Account error:", error);
 
-            account.href = "login.html";
+            account.href = "customer-account.html";
         }
     }
 

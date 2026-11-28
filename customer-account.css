@@ -1,27 +1,10 @@
-
-/* ==========================================
-   HEADER - SAME AS BEYOND PHILIPPINES
-========================================== */
-
-body > header.navbar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-body > header.navbar .nav-links {
-    justify-content: flex-start;
-    width: 100%;
-}
-
-
 /* ==========================================
    ACCOUNT GLOBAL
 ========================================== */
 
 #customer-account-page {
-    background: #071b25;
-    color: white;
+    background: #f0f7ff;
+    color: #16365c;
     min-height: 100vh;
 }
 
@@ -59,7 +42,7 @@ body > header.navbar .nav-links {
 
 .account-hero-content span,
 .account-kicker {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -67,12 +50,12 @@ body > header.navbar .nav-links {
 
 .account-hero h1 {
     font-size: clamp(30px, 5vw, 48px);
-    color: white;
+    color: #16365c;
     margin: 15px 0;
 }
 
 .account-hero p {
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 15px;
     line-height: 1.8;
 }
@@ -81,8 +64,8 @@ body > header.navbar .nav-links {
     padding: 12px 20px;
     text-align: center;
     font-size: 12px;
-    color: #b6c9cf;
-    background: #102d38;
+    color: #526b89;
+    background: #e8f2ff;
 }
 
 
@@ -104,14 +87,14 @@ body > header.navbar .nav-links {
 .account-glass {
     background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, .10),
+        rgba(37, 99, 235, .10),
         rgba(255, 255, 255, .025)
     );
 
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 
-    border: 1px solid rgba(255, 255, 255, .13);
+    border: 1px solid rgba(37, 99, 235, .13);
     border-radius: 22px;
 
     box-shadow: 0 15px 40px rgba(0, 0, 0, .18);
@@ -132,7 +115,7 @@ body > header.navbar .nav-links {
     text-align: center;
     padding: 15px 0 25px;
 
-    border-bottom: 1px solid rgba(255, 255, 255, .10);
+    border-bottom: 1px solid rgba(37, 99, 235, .10);
 }
 
 .profile-avatar {
@@ -144,16 +127,16 @@ body > header.navbar .nav-links {
 
     margin: 0 auto 15px;
 
-    background: rgba(98, 213, 196, .10);
-    border: 2px solid #62d5c4;
+    background: rgba(37, 99, 235, .10);
+    border: 2px solid #2563eb;
     border-radius: 50%;
 
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 45px;
 
     overflow: hidden;
 
-    box-shadow: 0 0 25px rgba(98, 213, 196, .12);
+    box-shadow: 0 0 25px rgba(37, 99, 235, .12);
 }
 
 .profile-avatar img {
@@ -163,14 +146,14 @@ body > header.navbar .nav-links {
 }
 
 .customer-profile h3 {
-    color: white;
+    color: #16365c;
     font-size: 18px;
     margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
 .customer-profile p {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 12px;
     overflow-wrap: anywhere;
 }
@@ -192,7 +175,7 @@ body > header.navbar .nav-links {
 
     text-align: left;
     font-size: 14px;
-    color: #bfd0d6;
+    color: #16365c;
 
     border: 1px solid transparent;
     border-radius: 12px;
@@ -208,13 +191,13 @@ body > header.navbar .nav-links {
 
 .account-menu-btn:hover,
 .account-menu-btn.active {
-    color: #62d5c4;
-    background: rgba(98, 213, 196, .10);
-    border-color: rgba(98, 213, 196, .20);
+    color: #2563eb;
+    background: rgba(37, 99, 235, .10);
+    border-color: rgba(37, 99, 235, .20);
 }
 
 .account-menu-btn.logout-btn {
-    color: #ff9191;
+    color: #b91c1c;
     margin-top: 15px;
 }
 
@@ -255,32 +238,32 @@ body > header.navbar .nav-links {
     background:
         radial-gradient(
             circle at top right,
-            rgba(98, 213, 196, .18),
+            rgba(37, 99, 235, .18),
             transparent 50%
         ),
         rgba(255, 255, 255, .04);
 }
 
 .welcome-panel > span {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
 }
 
 .welcome-panel h2 {
-    color: white;
+    color: #16365c;
     font-size: clamp(25px, 4vw, 36px);
     margin: 15px 0;
 }
 
 .welcome-panel h2 span {
-    color: #62d5c4;
+    color: #2563eb;
 }
 
 .welcome-panel p,
 .account-content > p {
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 25px;
@@ -292,7 +275,7 @@ body > header.navbar .nav-links {
 }
 
 .account-content > h2 {
-    color: white;
+    color: #16365c;
     font-size: 25px;
     margin: 10px 0 15px;
 }
@@ -312,14 +295,14 @@ body > header.navbar .nav-links {
 
     background: linear-gradient(
         135deg,
-        #0d9488,
-        #08796e
+        #2563eb,
+        #1d4ed8
     );
 
-    border: 1px solid #0d9488;
+    border: 1px solid #2563eb;
     border-radius: 30px;
 
-    color: white;
+    color: #16365c;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
@@ -330,14 +313,14 @@ body > header.navbar .nav-links {
 
 .account-btn:hover {
     transform: translateY(-3px);
-    background: #62d5c4;
-    color: #071b25;
+    background: #2563eb;
+    color: #f0f7ff;
 }
 
 .account-btn.outline {
     background: transparent;
-    color: #62d5c4;
-    border-color: #62d5c4;
+    color: #2563eb;
+    border-color: #2563eb;
 }
 
 .account-btn:disabled {
@@ -366,22 +349,22 @@ body > header.navbar .nav-links {
 
 .stat-card:hover {
     transform: translateY(-5px);
-    border-color: #62d5c4;
+    border-color: #2563eb;
 }
 
 .stat-card i {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 27px;
 }
 
 .stat-card h2 {
-    color: white;
+    color: #16365c;
     font-size: 30px;
     margin: 12px 0 8px;
 }
 
 .stat-card p {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 12px;
 }
 
@@ -402,7 +385,7 @@ body > header.navbar .nav-links {
     flex-direction: column;
     gap: 9px;
 
-    color: #dce9ed;
+    color: #16365c;
     font-size: 13px;
     font-weight: 600;
 }
@@ -413,10 +396,10 @@ body > header.navbar .nav-links {
     width: 100%;
     padding: 13px 15px;
 
-    color: white;
+    color: #16365c;
     background: rgba(255, 255, 255, .06);
 
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(37, 99, 235, .15);
     border-radius: 12px;
 
     font-size: 14px;
@@ -426,17 +409,17 @@ body > header.navbar .nav-links {
 .account-form input:focus,
 .account-form select:focus,
 .account-form textarea:focus {
-    border-color: #62d5c4;
-    box-shadow: 0 0 12px rgba(98, 213, 196, .12);
+    border-color: #2563eb;
+    box-shadow: 0 0 12px rgba(37, 99, 235, .12);
 }
 
 .account-form select option {
-    color: white;
-    background: #102d38;
+    color: #16365c;
+    background: #e8f2ff;
 }
 
 .account-form input[type="date"] {
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 .account-form textarea {
@@ -449,18 +432,18 @@ body > header.navbar .nav-links {
 }
 
 .account-form small {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 11px;
 }
 
 .form-status {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 13px;
     line-height: 1.7;
 }
 
 .form-status.error {
-    color: #ff9191;
+    color: #b91c1c;
 }
 
 
@@ -471,13 +454,13 @@ body > header.navbar .nav-links {
 .profile-upload {
     padding: 20px;
 
-    background: rgba(98, 213, 196, .04);
-    border: 1px dashed rgba(98, 213, 196, .4);
+    background: rgba(37, 99, 235, .04);
+    border: 1px dashed rgba(37, 99, 235, .4);
     border-radius: 15px;
 }
 
 .profile-upload label {
-    color: #62d5c4;
+    color: #2563eb;
     margin-bottom: 12px;
 }
 
@@ -502,9 +485,9 @@ body > header.navbar .nav-links {
     border-radius: 25px;
 
     background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(37, 99, 235, .15);
 
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 12px;
     cursor: pointer;
     transition: .3s;
@@ -512,9 +495,9 @@ body > header.navbar .nav-links {
 
 .filter-btn:hover,
 .filter-btn.active {
-    color: #071b25;
-    background: #62d5c4;
-    border-color: #62d5c4;
+    color: #f0f7ff;
+    background: #2563eb;
+    border-color: #2563eb;
 }
 
 
@@ -531,7 +514,7 @@ body > header.navbar .nav-links {
     margin-bottom: 15px;
 
     background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid rgba(37, 99, 235, .12);
     border-radius: 18px;
 }
 
@@ -540,17 +523,17 @@ body > header.navbar .nav-links {
     height: 135px;
     object-fit: cover;
     border-radius: 12px;
-    background: #153c47;
+    background: #dbeafe;
 }
 
 .booking-details h3 {
-    color: white;
+    color: #16365c;
     font-size: 17px;
     margin: 10px 0;
 }
 
 .booking-details p {
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 12px;
     line-height: 1.8;
 }
@@ -569,7 +552,7 @@ body > header.navbar .nav-links {
     padding: 6px 12px;
     border-radius: 20px;
 
-    color: #b6c9cf;
+    color: #526b89;
     background: rgba(255, 255, 255, .08);
 
     font-size: 10px;
@@ -579,20 +562,20 @@ body > header.navbar .nav-links {
 
 .account-status.pending {
     background: rgba(255, 193, 7, .12);
-    color: #ffc857;
+    color: #a16207;
 }
 
 .account-status.completed,
 .account-status.approved,
 .account-status.confirmed {
-    background: rgba(98, 213, 196, .12);
-    color: #62d5c4;
+    background: rgba(37, 99, 235, .12);
+    color: #2563eb;
 }
 
 .account-status.rejected,
 .account-status.cancelled {
     background: rgba(255, 90, 90, .12);
-    color: #ff9191;
+    color: #b91c1c;
 }
 
 
@@ -612,7 +595,7 @@ body > header.navbar .nav-links {
     background: transparent;
     border: none;
 
-    color: #45616b;
+    color: #94a3b8;
     font-size: 38px;
     cursor: pointer;
 
@@ -621,7 +604,7 @@ body > header.navbar .nav-links {
 
 .star-rating button.selected,
 .star-rating button.hovered {
-    color: #ffc857;
+    color: #a16207;
     text-shadow: 0 0 15px rgba(255, 200, 87, .3);
 }
 
@@ -630,7 +613,7 @@ body > header.navbar .nav-links {
 }
 
 #ratingText {
-    color: #ffc857;
+    color: #a16207;
     font-size: 13px;
 }
 
@@ -649,9 +632,9 @@ body > header.navbar .nav-links {
     padding: 25px;
     margin-top: 12px;
 
-    background: rgba(98, 213, 196, .035);
+    background: rgba(37, 99, 235, .035);
 
-    border: 2px dashed rgba(98, 213, 196, .35);
+    border: 2px dashed rgba(37, 99, 235, .35);
     border-radius: 18px;
 
     text-align: center;
@@ -660,22 +643,22 @@ body > header.navbar .nav-links {
 }
 
 .media-upload:hover {
-    background: rgba(98, 213, 196, .09);
-    border-color: #62d5c4;
+    background: rgba(37, 99, 235, .09);
+    border-color: #2563eb;
 }
 
 .media-upload i {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 45px;
 }
 
 .media-upload strong {
-    color: white;
+    color: #16365c;
     font-size: 15px;
 }
 
 .media-upload span {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 12px;
 }
 
@@ -695,9 +678,9 @@ body > header.navbar .nav-links {
     position: relative;
     overflow: hidden;
 
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(37, 99, 235, .15);
     border-radius: 14px;
-    background: #102d38;
+    background: #e8f2ff;
 }
 
 .media-preview-item img,
@@ -724,7 +707,7 @@ body > header.navbar .nav-links {
     border-radius: 50%;
 
     background: rgba(0, 0, 0, .8);
-    color: white;
+    color: #16365c;
     font-size: 17px;
     cursor: pointer;
 }
@@ -735,14 +718,14 @@ body > header.navbar .nav-links {
     align-items: flex-start;
     gap: 10px;
 
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 12px;
     line-height: 1.7;
 }
 
 .review-consent input {
     margin-top: 4px;
-    accent-color: #0d9488;
+    accent-color: #2563eb;
 }
 
 
@@ -755,18 +738,18 @@ body > header.navbar .nav-links {
     margin-top: 18px;
 
     background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid rgba(37, 99, 235, .12);
     border-radius: 18px;
 }
 
 .submitted-review h3 {
-    color: white;
+    color: #16365c;
     font-size: 17px;
     margin: 12px 0;
 }
 
 .submitted-review p {
-    color: #b6c9cf;
+    color: #526b89;
     font-size: 14px;
     line-height: 1.8;
     white-space: pre-wrap;
@@ -774,7 +757,7 @@ body > header.navbar .nav-links {
 }
 
 .submitted-stars {
-    color: #ffc857;
+    color: #a16207;
     font-size: 20px;
     letter-spacing: 3px;
     margin: 10px 0;
@@ -782,7 +765,7 @@ body > header.navbar .nav-links {
 
 .submitted-review small {
     display: block;
-    color: #8ba5ae;
+    color: #526b89;
     font-size: 11px;
     margin-top: 15px;
 }
@@ -792,7 +775,7 @@ body > header.navbar .nav-links {
     margin-top: 15px;
 
     background: transparent;
-    color: #ff9191;
+    color: #b91c1c;
 
     border: 1px solid rgba(255, 90, 90, .35);
     border-radius: 20px;
@@ -811,23 +794,23 @@ body > header.navbar .nav-links {
     text-align: center;
 
     background: rgba(255, 255, 255, .025);
-    border: 1px dashed rgba(98, 213, 196, .25);
+    border: 1px dashed rgba(37, 99, 235, .25);
     border-radius: 16px;
 }
 
 .account-empty i {
-    color: #62d5c4;
+    color: #2563eb;
     font-size: 35px;
 }
 
 .account-empty h3 {
-    color: white;
+    color: #16365c;
     font-size: 17px;
     margin: 15px 0 10px;
 }
 
 .account-empty p {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 13px;
     line-height: 1.8;
 }
@@ -845,17 +828,17 @@ body > header.navbar .nav-links {
     gap: 15px;
 
     padding: 22px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, .10);
+    border-bottom: 1px solid rgba(37, 99, 235, .10);
 }
 
 .settings-row h3 {
-    color: white;
+    color: #16365c;
     font-size: 16px;
     margin-bottom: 8px;
 }
 
 .settings-row p {
-    color: #9db6bf;
+    color: #526b89;
     font-size: 12px;
     line-height: 1.7;
 }
@@ -932,3 +915,32 @@ body > header.navbar .nav-links {
     }
 
 }
+
+/* HOMEPAGE THEME — ACCOUNT SURFACES */
+.customer-account-body { background:#f0f7ff; color:#16365c; }
+#customer-account-page { background:linear-gradient(180deg,#f0f7ff,#e8f2ff,#f8fbff); }
+#customer-account-page .account-hero { min-height:300px; background:linear-gradient(180deg,rgba(10,30,60,.28),rgba(10,30,60,.55)),url("palawan.jpg") center/cover no-repeat; background-color:#16365c; }
+.account-hero-content span {color:#facc15;}
+.account-hero h1,.account-hero p {color:#fff;}
+.account-demo-notice {background:#e0edff;border-bottom:1px solid #dbeafe;}
+.account-glass {background:rgba(255,255,255,.94);border:1px solid #dbeafe;box-shadow:0 8px 26px #16365c12;}
+.account-sidebar {top:96px;}
+.welcome-panel {background:radial-gradient(circle at top right,#dbeafe,transparent 65%),#fff;}
+.account-btn {background:#2563eb;color:#fff;border-color:#2563eb;}
+.account-btn.outline {background:#fff;color:#2563eb;}
+.account-btn:not(:disabled):hover,.account-btn:not(:disabled):active,.account-menu-btn:hover,.account-menu-btn.active,.filter-btn:hover,.filter-btn.active {background:#facc15;color:#16365c;border-color:#eab308;}
+.account-menu-btn.logout-btn {color:#b91c1c;}
+.account-menu-btn.logout-btn:hover {background:#fee2e2;color:#991b1b;border-color:#fecaca;}
+.stat-card:hover {border-color:#facc15;}
+.account-form input:not([type="checkbox"]),.account-form select,.account-form textarea {background:#f8fbff;color:#16365c;border:1px solid #bfdbfe;}
+.account-form select option {background:white;color:#16365c;}
+.booking-card,.submitted-review,.account-empty {background:#f8fbff;border-color:#dbeafe;}
+.account-status {background:#e2e8f0;color:#334155;}
+.account-status.pending {background:#fef3c7;color:#92400e;}
+.account-status.completed,.account-status.approved,.account-status.confirmed {background:#dcfce7;color:#166534;}
+.account-status.rejected,.account-status.cancelled {background:#fee2e2;color:#991b1b;}
+.star-rating button.selected,.star-rating button.hovered,.submitted-stars {color:#eab308;}
+.remove-media {color:white;}
+.account-btn:focus-visible,.account-menu-btn:focus-visible,.filter-btn:focus-visible {outline:3px solid #2563eb;outline-offset:3px;}
+@media(max-width:800px){.account-sidebar{position:static;}}
+@media(max-width:380px){.account-menu,.account-stats{grid-template-columns:1fr;}}

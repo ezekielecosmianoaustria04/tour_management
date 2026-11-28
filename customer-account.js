@@ -1405,6 +1405,362 @@
        INITIALIZE CUSTOMER ACCOUNT
     ========================================== */
 
+    const destinations = [
+
+        "Puerto Princesa",
+        "El Nido",
+        "Coron",
+        "Port Barton",
+
+        "Baguio",
+        "Benguet",
+        "Ilocos",
+        "Pangasinan",
+        "Pampanga",
+        "Zambales",
+        "Olongapo",
+
+        "Cebu",
+        "Bohol",
+        "Boracay",
+        "Iloilo",
+        "Bacolod",
+        "Siquijor",
+        "Dumaguete",
+        "Samar",
+        "Leyte",
+
+        "Davao",
+        "Cagayan de Oro",
+        "Camiguin",
+        "Siargao",
+        "Bukidnon",
+        "General Santos",
+
+        "Japan",
+        "Vietnam"
+
+    ];
+
+    /* ==========================================
+       DESTINATION PAGE URL
+    ========================================== */
+
+    function destinationURL(destination) {
+
+        if (["Japan", "Vietnam"].includes(destination)) {
+
+            return "beyond-philippines.html";
+        }
+
+        return "local-destinations.html";
+    }
+
+    /* ==========================================
+       NORMALIZE SEARCH
+    ========================================== */
+
+    function normalizeSearch(value) {
+
+        return String(value || "")
+
+            .toLowerCase()
+
+            .trim()
+
+            .replace(/[\s-]+/g, "");
+    }
+
+    /* ==========================================
+       LIVE DESTINATION SEARCH
+    ========================================== */
+
+    function searchDestinations(openFirst = false) {
+
+        const input = $("home-location-search");
+
+        const results = $("home-search-results");
+
+        if (!input || !results) return;
+
+        const query = normalizeSearch(input.value);
+
+        results.replaceChildren();
+
+        results.style.display = query ? "flex" : "none";
+
+        if (!query) return;
+
+        const matches = destinations.filter(destination =>
+
+            normalizeSearch(destination).includes(query)
+
+        );
+
+        if (openFirst && matches.length) {
+
+            window.location.href =
+                destinationURL(matches[0]);
+
+            return;
+        }
+
+        if (!matches.length) {
+
+            const message = document.createElement("p");
+
+            message.textContent =
+                "No matching destinations.";
+
+            message.style.padding = "14px";
+
+            results.append(message);
+
+            return;
+        }
+
+        matches.forEach(destination => {
+
+            const link = document.createElement("a");
+
+            link.href = destinationURL(destination);
+
+            link.textContent = destination;
+
+            results.append(link);
+
+        });
+    }
+
+    /* ==========================================
+       EXPANDABLE HEADER SEARCH
+    ========================================== */
+
+    function initializeHeader() {
+
+        const header = document.querySelector(".ppow-header");
+
+        const searchForm = $("headerSearchForm");
+
+        const searchToggle = $("headerSearchToggle");
+
+        const searchInput = $("home-location-search");
+
+        const searchResults = $("home-search-results");
+
+        const mobileMenu = $("mobileMenuToggle");
+
+        const navigation = $("mainNavigation");
+
+        if (!header) return;
+
+        /* OPEN OR CLOSE SEARCH */
+
+        function setSearch(open) {
+
+            if (!searchForm || !searchToggle) return;
+
+            searchForm.hidden = !open;
+
+            searchToggle.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            searchToggle.setAttribute(
+                "aria-label",
+                open ? "Close search" : "Open search"
+            );
+
+            const icon = searchToggle.querySelector("i");
+
+            if (icon) {
+
+                icon.className = open
+
+                    ? "bi bi-x-lg"
+
+                    : "bi bi-search";
+            }
+
+            if (open) {
+
+                setMenu(false);
+
+                if (searchInput) {
+
+                    searchInput.focus();
+
+                    searchDestinations();
+                }
+
+            } else {
+
+                if (searchResults) {
+
+                    searchResults.style.display = "none";
+                }
+            }
+        }
+
+        /* MOBILE NAVIGATION */
+
+        function setMenu(open) {
+
+            if (!navigation || !mobileMenu) return;
+
+            navigation.classList.toggle("open", open);
+
+            mobileMenu.setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            const icon = mobileMenu.querySelector("i");
+
+            if (icon) {
+
+                icon.className = open
+
+                    ? "bi bi-x-lg"
+
+                    : "bi bi-list";
+            }
+
+            if (open) {
+
+                setSearch(false);
+            }
+        }
+
+        /* SEARCH BUTTON CLICK */
+
+        if (searchToggle && searchForm) {
+
+            searchToggle.addEventListener("click", () => {
+
+                setSearch(searchForm.hidden);
+
+            });
+        }
+
+        /* SEARCH INPUT */
+
+        if (searchInput) {
+
+            searchInput.addEventListener("input", () => {
+
+                searchDestinations();
+
+            });
+        }
+
+        /* SEARCH SUBMISSION */
+
+        if (searchForm) {
+
+            searchForm.addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                searchDestinations(true);
+
+            });
+        }
+
+        /* MOBILE MENU BUTTON */
+
+        if (mobileMenu && navigation) {
+
+            mobileMenu.addEventListener("click", () => {
+
+                setMenu(
+                    !navigation.classList.contains("open")
+                );
+
+            });
+
+            navigation.querySelectorAll("a")
+
+                .forEach(link => {
+
+                    link.addEventListener("click", () => {
+
+                        setMenu(false);
+
+                    });
+
+                });
+        }
+
+        /* CLICK OUTSIDE */
+
+        document.addEventListener("click", event => {
+
+            if (
+                !event.target.closest(".header-search-wrapper")
+            ) {
+
+                setSearch(false);
+            }
+
+            if (!header.contains(event.target)) {
+
+                setMenu(false);
+            }
+        });
+
+        /* ESCAPE KEY */
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                setSearch(false);
+
+                setMenu(false);
+            }
+        });
+
+        /* ACTIVE NAVIGATION */
+
+        const currentPage =
+
+            window.location.pathname.split("/").pop()
+
+            || "index.html";
+
+        if (navigation) {
+
+            navigation.querySelectorAll("a")
+
+                .forEach(link => {
+
+                    const linkPage = new URL(
+                        link.href,
+                        window.location.href
+                    ).pathname.split("/").pop();
+
+                    const active = linkPage === currentPage;
+
+                    link.classList.toggle("active", active);
+
+                    if (active) {
+
+                        link.setAttribute(
+                            "aria-current",
+                            "page"
+                        );
+
+                    } else {
+
+                        link.removeAttribute("aria-current");
+                    }
+                });
+        }
+    }
+
+
     document.addEventListener("DOMContentLoaded", () => {
 
         renderProfile();
@@ -1588,6 +1944,7 @@
             if (confirm("Exit the demo customer account?")) {
 
                 sessionStorage.removeItem("currentCustomer");
+                localStorage.removeItem("ppowCustomerLoggedIn_v1");
 
                 location.href = "login.html";
 
@@ -1596,50 +1953,7 @@
         });
 
 
-        /* HEADER SEARCH */
-
-        document.getElementById("headerSearchForm")
-
-            ?.addEventListener("submit", event => {
-
-                event.preventDefault();
-
-                const query = $("home-location-search")
-
-                    .value.trim().toLowerCase();
-
-                location.href =
-
-                    /japan|vietnam/.test(query)
-
-                        ? "beyond-philippines.html"
-
-                        : "local-destinations.html";
-
-            });
-
-        // Supports the shared header form without an ID.
-
-        document.querySelector("header .home-search")
-
-            ?.addEventListener("submit", event => {
-
-                event.preventDefault();
-
-                const query = $("home-location-search")
-
-                    .value.trim().toLowerCase();
-
-                location.href =
-
-                    /japan|vietnam/.test(query)
-
-                        ? "beyond-philippines.html"
-
-                        : "local-destinations.html";
-
-            });
-
+        initializeHeader();
 
         /* OPEN REQUESTED ACCOUNT SECTION */
 
