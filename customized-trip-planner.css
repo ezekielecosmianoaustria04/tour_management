@@ -237,3 +237,28 @@ body.custom-trip-planner-page .planner-save-hint {
   body.custom-trip-planner-page .planner-feature-chips span {font-size:11px;padding:8px 11px !important}
   body.custom-trip-planner-page .planner-progress-box {padding:17px !important}
 }
+
+
+/* Shared header uses home.css, without page-specific overrides. */
+body.custom-trip-planner-page > footer{width:100%;padding:40px 6%;text-align:center;background:#e0edff;color:#16365c;border-top:1px solid #bfdbfe;}
+body.custom-trip-planner-page > footer .footer-brand{font-size:21px;font-weight:800;color:#1d4ed8;}
+/* Palawan hero photo: change filename here */
+body.custom-trip-planner-page > section.planner-dnd-intro {
+ background:linear-gradient(90deg,rgba(10,35,66,.86),rgba(10,35,66,.52) 60%,rgba(10,35,66,.20)),url("elnido.jpg") center / cover no-repeat !important;
+}
+body.custom-trip-planner-page .planner-kicker{color:#facc15;}
+body.custom-trip-planner-page .planner-progress-bar{background:linear-gradient(90deg,#2563eb,#facc15);}
+body.custom-trip-planner-page .planner-back-link:hover{background:#facc15;color:#16365c;}
+body.custom-trip-planner-page .planner-back-link{transition:background .3s,color .3s;}
+
+/* Responsive workspace: prevent Bootstrap/Tailwind grid collisions */
+body.custom-trip-planner-page > main {width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(12px,2vw,32px);min-width:0;}
+#plannerWorkspace {display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr) !important;gap:20px;align-items:start;width:100%;margin:0;}
+#plannerWorkspace > section,#plannerWorkspace > aside {grid-column:auto !important;min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere;}
+#availableToursList {min-height:100px;max-height:70vh;overflow-y:auto;}
+#itineraryDaysContainer {min-width:0;width:100%;}
+@media(max-width:1150px){#plannerWorkspace{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) !important;}#plannerWorkspace > aside{grid-column:1/-1 !important;position:static;}}
+@media(max-width:760px){#plannerWorkspace{grid-template-columns:minmax(0,1fr) !important;}#plannerWorkspace > section,#plannerWorkspace > aside{position:static;max-height:none;}}
+
+#plannerProgressBar { width: 0%; }
+.ppow-header .customer-avatar-fallback[hidden] { display:none !important; }
