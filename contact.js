@@ -517,7 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-                account.href = "login.html";
+                account.href = "customer-account.html";
 
                 account.title = "Login or Sign Up";
 
@@ -530,7 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 error
             );
 
-            account.href = "login.html";
+            account.href = "customer-account.html";
 
         }
 
