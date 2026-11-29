@@ -1,828 +1,631 @@
 document.addEventListener("DOMContentLoaded", () => {
-
-    /* ==========================================
+  /* ==========================================
        ROOM DATA
     ========================================== */
 
-    const rooms = [
+  const rooms = [
+    {
+      name: "Standard Room",
+      desc: "Quiet room with garden view.",
+      price: 1800,
+      image: "standard-room.jpg",
+    },
 
-        {
-            name: "Standard Room",
-            desc: "Quiet room with garden view.",
-            price: 1800,
-            image: "standard-room.jpg"
-        },
+    {
+      name: "Deluxe Room",
+      desc: "Bigger space with a work desk.",
+      price: 2400,
+      image: "deluxe-room.jpg",
+    },
 
-        {
-            name: "Deluxe Room",
-            desc: "Bigger space with a work desk.",
-            price: 2400,
-            image: "deluxe-room.jpg"
-        },
+    {
+      name: "Superior Room",
+      desc: "High floor with city view.",
+      price: 2700,
+      image: "superior-room.jpg",
+    },
 
-        {
-            name: "Superior Room",
-            desc: "High floor with city view.",
-            price: 2700,
-            image: "superior-room.jpg"
-        },
+    {
+      name: "Family Room",
+      desc: "Fits the whole family comfortably.",
+      price: 3600,
+      image: "family-room.jpg",
+    },
 
-        {
-            name: "Family Room",
-            desc: "Fits the whole family comfortably.",
-            price: 3600,
-            image: "family-room.jpg"
-        },
+    {
+      name: "Junior Suite",
+      desc: "Separate sitting area.",
+      price: 4200,
+      image: "junior-suite.jpg",
+    },
 
-        {
-            name: "Junior Suite",
-            desc: "Separate sitting area.",
-            price: 4200,
-            image: "junior-suite.jpg"
-        },
+    {
+      name: "Executive Suite",
+      desc: "Lounge access and breakfast.",
+      price: 5200,
+      image: "executive-suite.jpg",
+    },
 
-        {
-            name: "Executive Suite",
-            desc: "Lounge access and breakfast.",
-            price: 5200,
-            image: "executive-suite.jpg"
-        },
+    {
+      name: "Ocean View Room",
+      desc: "Balcony facing the sea.",
+      price: 4800,
+      image: "ocean-view-room.jpg",
+    },
 
-        {
-            name: "Ocean View Room",
-            desc: "Balcony facing the sea.",
-            price: 4800,
-            image: "ocean-view-room.jpg"
-        },
+    {
+      name: "Garden Villa",
+      desc: "Private garden and plunge pool.",
+      price: 6500,
+      image: "garden-villa.jpg",
+    },
 
-        {
-            name: "Garden Villa",
-            desc: "Private garden and plunge pool.",
-            price: 6500,
-            image: "garden-villa.jpg"
-        },
+    {
+      name: "Honeymoon Suite",
+      desc: "Bathtub, candles, and late checkout.",
+      price: 7200,
+      image: "honeymoon-suite.jpg",
+    },
 
-        {
-            name: "Honeymoon Suite",
-            desc: "Bathtub, candles, and late checkout.",
-            price: 7200,
-            image: "honeymoon-suite.jpg"
-        },
+    {
+      name: "Presidential Suite",
+      desc: "Two bedrooms, dining area, and butler.",
+      price: 9800,
+      image: "presidential-suite.jpg",
+    },
 
-        {
-            name: "Presidential Suite",
-            desc: "Two bedrooms, dining area, and butler.",
-            price: 9800,
-            image: "presidential-suite.jpg"
-        },
+    {
+      name: "Penthouse",
+      desc: "Top floor with a rooftop terrace.",
+      price: 12000,
+      image: "penthouse.jpg",
+    },
+  ];
 
-        {
-            name: "Penthouse",
-            desc: "Top floor with a rooftop terrace.",
-            price: 12000,
-            image: "penthouse.jpg"
-        }
-
-    ];
-
-
-    /* ==========================================
+  /* ==========================================
        BED DATA
     ========================================== */
 
-    const beds = [
+  const beds = [
+    { id: "single", label: "Single Bed", add: 500, width: 70 },
 
-        { id: "single", label: "Single Bed", add: 500, width: 70 },
+    { id: "double", label: "Double Size Bed", add: 700, width: 100 },
 
-        { id: "double", label: "Double Size Bed", add: 700, width: 100 },
+    { id: "full", label: "Full Size Bed", add: 800, width: 110 },
 
-        { id: "full", label: "Full Size Bed", add: 800, width: 110 },
+    { id: "queen", label: "Queen Size Bed", add: 1000, width: 130 },
 
-        { id: "queen", label: "Queen Size Bed", add: 1000, width: 130 },
+    { id: "king", label: "King Size Bed", add: 1300, width: 150 },
 
-        { id: "king", label: "King Size Bed", add: 1300, width: 150 },
+    { id: "family", label: "Family Size Bed", add: 1600, width: 190 },
+  ];
 
-        { id: "family", label: "Family Size Bed", add: 1600, width: 190 }
-
-    ];
-
-
-    /* ==========================================
+  /* ==========================================
        SETTINGS AND STATE
     ========================================== */
 
-    const MAX_BEDS = 20;
+  const MAX_BEDS = 20;
 
-    const MAX_ADDONS = 5;
+  const MAX_ADDONS = 5;
 
-    const DISCOUNT = 0.15;
+  const DISCOUNT = 0.15;
 
-    const state = {
+  const state = {
+    slide: 0,
 
-        slide: 0,
+    bed: "single",
 
-        bed: "single",
+    qty: 1,
 
-        qty: 1,
+    addons: [],
 
-        addons: [],
+    rooms: 1,
+  };
 
-        rooms: 1
+  const $ = (id) => document.getElementById(id);
 
-    };
+  const peso = (amount) =>
+    new Intl.NumberFormat("en-PH", {
+      style: "currency",
 
-    const $ = id => document.getElementById(id);
+      currency: "PHP",
 
-    const peso = amount => new Intl.NumberFormat("en-PH", {
+      minimumFractionDigits: 0,
 
-        style: "currency",
-
-        currency: "PHP",
-
-        minimumFractionDigits: 0,
-
-        maximumFractionDigits: 2
-
+      maximumFractionDigits: 2,
     }).format(amount);
 
-    const getBed = id => beds.find(bed => bed.id === id);
+  const getBed = (id) => beds.find((bed) => bed.id === id);
 
-
-    /* ==========================================
+  /* ==========================================
        HEADER - SAME AS HOMEPAGE
     ========================================== */
 
-    const headerSearchToggle = $("headerSearchToggle");
+  const headerSearchToggle = $("headerSearchToggle");
 
-    const headerSearchForm = $("headerSearchForm");
+  const headerSearchForm = $("headerSearchForm");
 
-    const headerSearchInput = $("home-location-search");
+  const headerSearchInput = $("home-location-search");
 
-    const headerSearchResults = $("home-search-results");
+  const headerSearchResults = $("home-search-results");
 
-    const mobileMenuToggle = $("mobileMenuToggle");
+  const mobileMenuToggle = $("mobileMenuToggle");
 
-    const mainNavigation = $("mainNavigation");
+  const mainNavigation = $("mainNavigation");
 
-    const customerAccountButton = $("customerAccountButton");
+  const customerAccountButton = $("customerAccountButton");
 
+  /* HEADER SEARCH DESTINATIONS */
 
-    /* HEADER SEARCH DESTINATIONS */
+  const destinations = [
+    "Puerto Princesa",
+    "El Nido",
+    "Coron",
+    "Palawan",
+    "Port Barton",
+    "Balabac",
+    "Baguio",
+    "Zambales",
+    "Manila",
+    "Batangas",
+    "Tagaytay",
+    "Cebu",
+    "Bohol",
+    "Boracay",
+    "Davao",
+    "Siargao",
+    "Vietnam",
+    "Japan",
+  ].map((name) => ({
+    name,
 
-    const destinations = [
+    page: ["Vietnam", "Japan"].includes(name)
+      ? "beyond-philippines.html"
+      : "local-destinations.html",
+  }));
 
-        "Puerto Princesa",
-        "El Nido",
-        "Coron",
-        "Palawan",
-        "Port Barton",
-        "Balabac",
-        "Baguio",
-        "Zambales",
-        "Manila",
-        "Batangas",
-        "Tagaytay",
-        "Cebu",
-        "Bohol",
-        "Boracay",
-        "Davao",
-        "Siargao",
-        "Vietnam",
-        "Japan"
-
-    ].map(name => ({
-
-        name,
-
-        page: ["Vietnam", "Japan"].includes(name)
-
-            ? "beyond-philippines.html"
-
-            : "local-destinations.html"
-
-    }));
-
-
-    /* ==========================================
+  /* ==========================================
        TOGGLE SEARCH
     ========================================== */
 
-    function toggleHeaderSearch(open) {
+  function toggleHeaderSearch(open) {
+    headerSearchForm.hidden = !open;
 
-        headerSearchForm.hidden = !open;
+    headerSearchToggle.setAttribute("aria-expanded", String(open));
 
-        headerSearchToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
+    headerSearchToggle.querySelector("i").className = open
+      ? "bi bi-x-lg"
+      : "bi bi-search";
 
-        headerSearchToggle.querySelector("i").className =
+    if (open) {
+      toggleMobileMenu(false);
 
-            open ? "bi bi-x-lg" : "bi bi-search";
+      headerSearchInput.focus();
 
-        if (open) {
-
-            toggleMobileMenu(false);
-
-            headerSearchInput.focus();
-
-            renderHeaderResults();
-
-        } else {
-
-            headerSearchResults.style.display = "none";
-
-        }
-
+      renderHeaderResults();
+    } else {
+      headerSearchResults.style.display = "none";
     }
+  }
 
-    headerSearchToggle.addEventListener("click", () => {
+  headerSearchToggle.addEventListener("click", () => {
+    toggleHeaderSearch(headerSearchForm.hidden);
+  });
 
-        toggleHeaderSearch(headerSearchForm.hidden);
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        MOBILE MENU
     ========================================== */
 
-    function toggleMobileMenu(open) {
+  function toggleMobileMenu(open) {
+    mainNavigation.classList.toggle("open", open);
 
-        mainNavigation.classList.toggle("open", open);
+    mobileMenuToggle.setAttribute("aria-expanded", String(open));
 
-        mobileMenuToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
+    mobileMenuToggle.querySelector("i").className = open
+      ? "bi bi-x-lg"
+      : "bi bi-list";
 
-        mobileMenuToggle.querySelector("i").className =
-
-            open ? "bi bi-x-lg" : "bi bi-list";
-
-        if (open) {
-
-            toggleHeaderSearch(false);
-
-        }
-
+    if (open) {
+      toggleHeaderSearch(false);
     }
+  }
 
-    mobileMenuToggle.addEventListener("click", () => {
+  mobileMenuToggle.addEventListener("click", () => {
+    toggleMobileMenu(!mainNavigation.classList.contains("open"));
+  });
 
-        toggleMobileMenu(
-
-            !mainNavigation.classList.contains("open")
-
-        );
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        LIVE HEADER SEARCH
     ========================================== */
 
-    function renderHeaderResults() {
+  function renderHeaderResults() {
+    const query = headerSearchInput.value
 
-        const query = headerSearchInput.value
+      .trim()
 
-            .trim()
+      .toLowerCase();
 
-            .toLowerCase();
+    headerSearchResults.replaceChildren();
 
-        headerSearchResults.replaceChildren();
+    if (!query) {
+      headerSearchResults.style.display = "none";
 
-        if (!query) {
-
-            headerSearchResults.style.display = "none";
-
-            return;
-
-        }
-
-        const matches = destinations.filter(destination =>
-
-            destination.name.toLowerCase().includes(query)
-
-        );
-
-        headerSearchResults.style.display = "block";
-
-        if (!matches.length) {
-
-            const message = document.createElement("p");
-
-            message.textContent = "No matching destinations.";
-
-            message.style.padding = "12px";
-
-            headerSearchResults.appendChild(message);
-
-            return;
-
-        }
-
-        matches.forEach(destination => {
-
-            const link = document.createElement("a");
-
-            link.href = destination.page;
-
-            link.textContent = destination.name;
-
-            link.style.display = "block";
-
-            link.style.padding = "12px";
-
-            headerSearchResults.appendChild(link);
-
-        });
-
+      return;
     }
 
-    headerSearchInput.addEventListener(
-
-        "input",
-
-        renderHeaderResults
-
+    const matches = destinations.filter((destination) =>
+      destination.name.toLowerCase().includes(query),
     );
 
-    headerSearchForm.addEventListener("submit", event => {
+    headerSearchResults.style.display = "block";
 
-        event.preventDefault();
+    if (!matches.length) {
+      const message = document.createElement("p");
 
-        const query = headerSearchInput.value
+      message.textContent = "No matching destinations.";
 
-            .trim()
+      message.style.padding = "12px";
 
-            .toLowerCase();
+      headerSearchResults.appendChild(message);
 
-        if (!query) return;
+      return;
+    }
 
-        const exact = destinations.find(destination =>
+    matches.forEach((destination) => {
+      const link = document.createElement("a");
 
-            destination.name.toLowerCase() === query
+      link.href = destination.page;
 
-        );
+      link.textContent = destination.name;
 
-        const matches = destinations.filter(destination =>
+      link.style.display = "block";
 
-            destination.name.toLowerCase().includes(query)
+      link.style.padding = "12px";
 
-        );
-
-        if (exact) {
-
-            window.location.href = exact.page;
-
-        } else if (matches.length === 1) {
-
-            window.location.href = matches[0].page;
-
-        } else {
-
-            renderHeaderResults();
-
-        }
-
+      headerSearchResults.appendChild(link);
     });
+  }
 
+  headerSearchInput.addEventListener(
+    "input",
 
-    /* ==========================================
+    renderHeaderResults,
+  );
+
+  headerSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const query = headerSearchInput.value
+
+      .trim()
+
+      .toLowerCase();
+
+    if (!query) return;
+
+    const exact = destinations.find(
+      (destination) => destination.name.toLowerCase() === query,
+    );
+
+    const matches = destinations.filter((destination) =>
+      destination.name.toLowerCase().includes(query),
+    );
+
+    if (exact) {
+      window.location.href = exact.page;
+    } else if (matches.length === 1) {
+      window.location.href = matches[0].page;
+    } else {
+      renderHeaderResults();
+    }
+  });
+
+  /* ==========================================
        CLOSE SEARCH AND MOBILE MENU
     ========================================== */
 
-    document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".header-search-wrapper")) {
+      toggleHeaderSearch(false);
+    }
 
-        if (!event.target.closest(".header-search-wrapper")) {
+    if (!event.target.closest(".ppow-header")) {
+      toggleMobileMenu(false);
+    }
+  });
 
-            toggleHeaderSearch(false);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      toggleHeaderSearch(false);
 
-        }
+      toggleMobileMenu(false);
+    }
+  });
 
-        if (!event.target.closest(".ppow-header")) {
-
-            toggleMobileMenu(false);
-
-        }
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-
-            toggleHeaderSearch(false);
-
-            toggleMobileMenu(false);
-
-        }
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        CUSTOMER ACCOUNT
     ========================================== */
 
-    function updateCustomerAccount() {
+  function updateCustomerAccount() {
+    try {
+      const loggedIn = JSON.parse(
+        localStorage.getItem("ppowCustomerLoggedIn_v1") || "false",
+      );
 
-        try {
+      const profile = JSON.parse(
+        localStorage.getItem("ppowCustomerProfile_v1") || "null",
+      );
 
-            const loggedIn = JSON.parse(
+      if (loggedIn === true) {
+        customerAccountButton.href = "customer-account.html";
 
-                localStorage.getItem(
-                    "ppowCustomerLoggedIn_v1"
-                ) || "false"
+        customerAccountButton.title =
+          profile?.fullName || profile?.name || "Customer Account";
+      } else {
+        customerAccountButton.href = "login.html";
 
-            );
-
-            const profile = JSON.parse(
-
-                localStorage.getItem(
-                    "ppowCustomerProfile_v1"
-                ) || "null"
-
-            );
-
-            if (loggedIn === true) {
-
-                customerAccountButton.href =
-
-                    "customer-account.html";
-
-                customerAccountButton.title =
-
-                    profile?.fullName ||
-
-                    profile?.name ||
-
-                    "Customer Account";
-
-            } else {
-
-                customerAccountButton.href = "login.html";
-
-                customerAccountButton.title = "Login or Sign Up";
-
-            }
-
-        } catch (error) {
-
-            customerAccountButton.href = "login.html";
-
-        }
-
+        customerAccountButton.title = "Login or Sign Up";
+      }
+    } catch (error) {
+      customerAccountButton.href = "login.html";
     }
+  }
 
-    window.addEventListener(
+  window.addEventListener(
+    "pageshow",
 
-        "pageshow",
+    updateCustomerAccount,
+  );
 
-        updateCustomerAccount
+  window.addEventListener(
+    "storage",
 
-    );
+    updateCustomerAccount,
+  );
 
-    window.addEventListener(
-
-        "storage",
-
-        updateCustomerAccount
-
-    );
-
-
-    /* ==========================================
+  /* ==========================================
        ROOM SLIDER
     ========================================== */
 
-    function renderSlide() {
+  function renderSlide() {
+    const room = rooms[state.slide];
 
-        const room = rooms[state.slide];
+    const art = $("slideArt");
 
-        const art = $("slideArt");
+    art.replaceChildren();
 
-        art.replaceChildren();
+    const image = document.createElement("img");
 
-        const image = document.createElement("img");
+    image.alt = room.name;
 
-        image.alt = room.name;
+    image.addEventListener("error", () => {
+      if (image.parentNode !== art) return;
 
-        image.addEventListener("error", () => {
-
-            if (image.parentNode !== art) return;
-
-            art.innerHTML = `
+      art.innerHTML = `
 
                 <i class="bi bi-image"
                     aria-label="Room image unavailable">
                 </i>
 
             `;
+    });
 
-        });
+    art.appendChild(image);
 
-        art.appendChild(image);
+    image.src = room.image;
 
-        image.src = room.image;
+    $("roomName").textContent = room.name;
 
-        $("roomName").textContent = room.name;
+    $("roomDescription").textContent = room.desc;
 
-        $("roomDescription").textContent = room.desc;
+    [...$("pagination").children].forEach((button, index) => {
+      button.setAttribute(
+        "aria-selected",
 
-        [...$("pagination").children].forEach((button, index) => {
+        String(index === state.slide),
+      );
+    });
 
-            button.setAttribute(
+    renderPrice();
+  }
 
-                "aria-selected",
-
-                String(index === state.slide)
-
-            );
-
-        });
-
-        renderPrice();
-
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        CHANGE ROOM
     ========================================== */
 
-    function goTo(index) {
+  function goTo(index) {
+    state.slide = (index + rooms.length) % rooms.length;
 
-        state.slide =
+    renderSlide();
+  }
 
-            (index + rooms.length) % rooms.length;
+  $("prevBtn").addEventListener("click", () => {
+    goTo(state.slide - 1);
+  });
 
-        renderSlide();
+  $("nextBtn").addEventListener("click", () => {
+    goTo(state.slide + 1);
+  });
 
-    }
-
-    $("prevBtn").addEventListener("click", () => {
-
-        goTo(state.slide - 1);
-
-    });
-
-    $("nextBtn").addEventListener("click", () => {
-
-        goTo(state.slide + 1);
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        PAGINATION
     ========================================== */
 
-    function buildPagination() {
+  function buildPagination() {
+    const pagination = $("pagination");
 
-        const pagination = $("pagination");
+    pagination.replaceChildren();
 
-        pagination.replaceChildren();
+    rooms.forEach((room, index) => {
+      const button = document.createElement("button");
 
-        rooms.forEach((room, index) => {
+      button.type = "button";
 
-            const button = document.createElement("button");
+      button.setAttribute("role", "tab");
 
-            button.type = "button";
+      button.setAttribute(
+        "aria-label",
 
-            button.setAttribute("role", "tab");
+        `Room ${index + 1}: ${room.name}`,
+      );
 
-            button.setAttribute(
+      button.addEventListener("click", () => {
+        goTo(index);
+      });
 
-                "aria-label",
+      pagination.appendChild(button);
+    });
+  }
 
-                `Room ${index + 1}: ${room.name}`
-
-            );
-
-            button.addEventListener("click", () => {
-
-                goTo(index);
-
-            });
-
-            pagination.appendChild(button);
-
-        });
-
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        KEYBOARD NAVIGATION
     ========================================== */
 
-    document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, select, textarea, button, a")) return;
 
-        if (
+    if (event.key === "ArrowLeft") {
+      goTo(state.slide - 1);
+    }
 
-            event.target.closest(
-                "input, select, textarea, button, a"
-            )
+    if (event.key === "ArrowRight") {
+      goTo(state.slide + 1);
+    }
+  });
 
-        ) return;
-
-        if (event.key === "ArrowLeft") {
-
-            goTo(state.slide - 1);
-
-        }
-
-        if (event.key === "ArrowRight") {
-
-            goTo(state.slide + 1);
-
-        }
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        ROOM SEARCH
     ========================================== */
 
-    function searchRoom() {
+  function searchRoom() {
+    const query = $("roomSearch")
+      .value.trim()
 
-        const query = $("roomSearch").value
+      .toLowerCase();
 
-            .trim()
+    const status = $("roomSearchStatus");
 
-            .toLowerCase();
+    if (!query) {
+      status.textContent = "Enter a room type.";
 
-        const status = $("roomSearchStatus");
-
-        if (!query) {
-
-            status.textContent = "Enter a room type.";
-
-            return;
-
-        }
-
-        const index = rooms.findIndex(room =>
-
-            room.name.toLowerCase().includes(query)
-
-        );
-
-        if (index >= 0) {
-
-            goTo(index);
-
-            status.textContent =
-
-                `${rooms[index].name} found.`;
-
-            status.style.color = "#15803d";
-
-        } else {
-
-            status.textContent = "No matching room found.";
-
-            status.style.color = "#dc2626";
-
-        }
-
+      return;
     }
 
-    $("searchBtn").addEventListener("click", searchRoom);
+    const index = rooms.findIndex((room) =>
+      room.name.toLowerCase().includes(query),
+    );
 
-    $("roomSearch").addEventListener("keydown", event => {
+    if (index >= 0) {
+      goTo(index);
 
-        if (event.key === "Enter") {
+      status.textContent = `${rooms[index].name} found.`;
 
-            event.preventDefault();
+      status.style.color = "#15803d";
+    } else {
+      status.textContent = "No matching room found.";
 
-            searchRoom();
+      status.style.color = "#dc2626";
+    }
+  }
 
-        }
+  $("searchBtn").addEventListener("click", searchRoom);
 
-    });
+  $("roomSearch").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
 
+      searchRoom();
+    }
+  });
 
-    /* ==========================================
+  /* ==========================================
        BUILD BED OPTIONS
     ========================================== */
 
-    function buildBeds() {
+  function buildBeds() {
+    const select = $("bedSelect");
 
-        const select = $("bedSelect");
+    select.replaceChildren();
 
-        select.replaceChildren();
+    beds.forEach((bed) => {
+      select.add(new Option(bed.label, bed.id));
+    });
 
-        beds.forEach(bed => {
+    select.value = state.bed;
 
-            select.add(new Option(bed.label, bed.id));
+    select.addEventListener("change", () => {
+      state.bed = select.value;
 
-        });
+      renderBed();
 
-        select.value = state.bed;
+      renderPrice();
+    });
+  }
 
-        select.addEventListener("change", () => {
-
-            state.bed = select.value;
-
-            renderBed();
-
-            renderPrice();
-
-        });
-
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        MAIN BED QUANTITY
     ========================================== */
 
-    function setQty(quantity) {
+  function setQty(quantity) {
+    state.qty = Math.min(
+      MAX_BEDS,
 
-        state.qty = Math.min(
+      Math.max(1, quantity),
+    );
 
-            MAX_BEDS,
+    $("qty").textContent = state.qty;
 
-            Math.max(1, quantity)
+    $("qtyMinus").disabled = state.qty <= 1;
 
-        );
+    $("qtyPlus").disabled = state.qty >= MAX_BEDS;
 
-        $("qty").textContent = state.qty;
+    $("qtyMsg").textContent =
+      state.qty >= MAX_BEDS ? `Maximum of ${MAX_BEDS} main beds.` : "";
 
-        $("qtyMinus").disabled = state.qty <= 1;
+    renderBed();
 
-        $("qtyPlus").disabled = state.qty >= MAX_BEDS;
+    renderPrice();
+  }
 
-        $("qtyMsg").textContent =
+  $("qtyMinus").addEventListener("click", () => {
+    setQty(state.qty - 1);
+  });
 
-            state.qty >= MAX_BEDS
+  $("qtyPlus").addEventListener("click", () => {
+    setQty(state.qty + 1);
+  });
 
-                ? `Maximum of ${MAX_BEDS} main beds.`
-
-                : "";
-
-        renderBed();
-
-        renderPrice();
-
-    }
-
-    $("qtyMinus").addEventListener("click", () => {
-
-        setQty(state.qty - 1);
-
-    });
-
-    $("qtyPlus").addEventListener("click", () => {
-
-        setQty(state.qty + 1);
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        ADD ANOTHER BED
     ========================================== */
 
-    $("addBedBtn").addEventListener("click", () => {
+  $("addBedBtn").addEventListener("click", () => {
+    if (state.addons.length >= MAX_ADDONS) return;
 
-        if (state.addons.length >= MAX_ADDONS) return;
+    state.addons.push({
+      bed: "single",
 
-        state.addons.push({
-
-            bed: "single",
-
-            qty: 1
-
-        });
-
-        renderAddons();
-
+      qty: 1,
     });
 
+    renderAddons();
+  });
 
-    /* ==========================================
+  /* ==========================================
        RENDER ADD-ONS
     ========================================== */
 
-    function renderAddons() {
+  function renderAddons() {
+    const list = $("addonList");
 
-        const list = $("addonList");
+    list.replaceChildren();
 
-        list.replaceChildren();
+    state.addons.forEach((addon, index) => {
+      const row = document.createElement("div");
 
-        state.addons.forEach((addon, index) => {
+      row.className = "addon-item";
 
-            const row = document.createElement("div");
-
-            row.className = "addon-item";
-
-            row.innerHTML = `
+      row.innerHTML = `
 
                 <div class="addon-item-head">
 
@@ -846,19 +649,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         <select class="addon-select">
 
-                            ${beds.map(bed => `
+                            ${beds
+                              .map(
+                                (bed) => `
 
                                 <option value="${bed.id}"
 
-                                    ${bed.id === addon.bed
-                                        ? "selected"
-                                        : ""}>
+                                    ${bed.id === addon.bed ? "selected" : ""}>
 
                                     ${bed.label} (+${peso(bed.add)})
 
                                 </option>
 
-                            `).join("")}
+                            `,
+                              )
+                              .join("")}
 
                         </select>
 
@@ -890,140 +695,108 @@ document.addEventListener("DOMContentLoaded", () => {
 
             `;
 
-            const select = row.querySelector(".addon-select");
+      const select = row.querySelector(".addon-select");
 
-            const minus = row.querySelector(".a-minus");
+      const minus = row.querySelector(".a-minus");
 
-            const plus = row.querySelector(".a-plus");
+      const plus = row.querySelector(".a-plus");
 
-            const output = row.querySelector("output");
+      const output = row.querySelector("output");
 
-            const cost = row.querySelector(".addon-cost");
+      const cost = row.querySelector(".addon-cost");
 
-            const remove = row.querySelector(".remove-btn");
+      const remove = row.querySelector(".remove-btn");
 
+      function updateAddon() {
+        output.textContent = addon.qty;
 
-            function updateAddon() {
+        minus.disabled = addon.qty <= 1;
 
-                output.textContent = addon.qty;
+        plus.disabled = addon.qty >= MAX_BEDS;
 
-                minus.disabled = addon.qty <= 1;
-
-                plus.disabled = addon.qty >= MAX_BEDS;
-
-                cost.textContent =
-
-                    `Additional cost: ${peso(
-                        getBed(addon.bed).add * addon.qty
-                    )}`;
-
-                renderBed();
-
-                renderPrice();
-
-            }
-
-
-            /* CHANGE ADDITIONAL BED SIZE */
-
-            select.addEventListener("change", () => {
-
-                addon.bed = select.value;
-
-                updateAddon();
-
-            });
-
-
-            /* INCREASE ADDITIONAL BEDS */
-
-            plus.addEventListener("click", () => {
-
-                if (addon.qty < MAX_BEDS) {
-
-                    addon.qty++;
-
-                    updateAddon();
-
-                }
-
-            });
-
-
-            /* DECREASE ADDITIONAL BEDS */
-
-            minus.addEventListener("click", () => {
-
-                if (addon.qty > 1) {
-
-                    addon.qty--;
-
-                    updateAddon();
-
-                }
-
-            });
-
-
-            /* REMOVE ADDITIONAL BED */
-
-            remove.addEventListener("click", () => {
-
-                state.addons.splice(index, 1);
-
-                renderAddons();
-
-            });
-
-            list.appendChild(row);
-
-            updateAddon();
-
-        });
-
-
-        const addButton = $("addBedBtn");
-
-        addButton.disabled =
-
-            state.addons.length >= MAX_ADDONS;
-
-        addButton.innerHTML = addButton.disabled
-
-            ? `<i class="bi bi-check-circle"></i>
-               Maximum Add-ons Reached`
-
-            : `<i class="bi bi-plus-circle"></i>
-               Add Another Bed`;
+        cost.textContent = `Additional cost: ${peso(
+          getBed(addon.bed).add * addon.qty,
+        )}`;
 
         renderBed();
 
         renderPrice();
+      }
 
-    }
+      /* CHANGE ADDITIONAL BED SIZE */
 
+      select.addEventListener("change", () => {
+        addon.bed = select.value;
 
-    /* ==========================================
+        updateAddon();
+      });
+
+      /* INCREASE ADDITIONAL BEDS */
+
+      plus.addEventListener("click", () => {
+        if (addon.qty < MAX_BEDS) {
+          addon.qty++;
+
+          updateAddon();
+        }
+      });
+
+      /* DECREASE ADDITIONAL BEDS */
+
+      minus.addEventListener("click", () => {
+        if (addon.qty > 1) {
+          addon.qty--;
+
+          updateAddon();
+        }
+      });
+
+      /* REMOVE ADDITIONAL BED */
+
+      remove.addEventListener("click", () => {
+        state.addons.splice(index, 1);
+
+        renderAddons();
+      });
+
+      list.appendChild(row);
+
+      updateAddon();
+    });
+
+    const addButton = $("addBedBtn");
+
+    addButton.disabled = state.addons.length >= MAX_ADDONS;
+
+    addButton.innerHTML = addButton.disabled
+      ? `<i class="bi bi-check-circle"></i>
+               Maximum Add-ons Reached`
+      : `<i class="bi bi-plus-circle"></i>
+               Add Another Bed`;
+
+    renderBed();
+
+    renderPrice();
+  }
+
+  /* ==========================================
        BED PREVIEW
     ========================================== */
 
-    function renderBed() {
+  function renderBed() {
+    const bed = getBed(state.bed);
 
-        const bed = getBed(state.bed);
+    const width = bed.width;
 
-        const width = bed.width;
+    const x = (200 - width) / 2;
 
-        const x = (200 - width) / 2;
+    const extraCount = state.addons.reduce(
+      (sum, addon) => sum + addon.qty,
 
-        const extraCount = state.addons.reduce(
+      0,
+    );
 
-            (sum, addon) => sum + addon.qty,
-
-            0
-
-        );
-
-        $("bedPicture").innerHTML = `
+    $("bedPicture").innerHTML = `
 
             <svg viewBox="0 0 200 115"
                 role="img"
@@ -1085,210 +858,160 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="bed-preview-extra">
 
-                ${extraCount > 0
-
+                ${
+                  extraCount > 0
                     ? `${extraCount} additional bed(s) selected`
-
                     : "No additional beds selected"
-
                 }
 
             </div>
 
         `;
+  }
 
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        PRICE COMPUTATION
     ========================================== */
 
-    function addonCost() {
+  function addonCost() {
+    return state.addons.reduce((sum, addon) => {
+      return sum + getBed(addon.bed).add * addon.qty;
+    }, 0);
+  }
 
-        return state.addons.reduce((sum, addon) => {
+  function calculatePrice() {
+    const base = rooms[state.slide].price;
 
-            return sum +
+    const mainExtra = Math.max(0, state.qty - 1) * getBed(state.bed).add;
 
-                getBed(addon.bed).add * addon.qty;
+    const extras = mainExtra + addonCost();
 
-        }, 0);
+    const subtotal = base + extras;
 
-    }
+    const discount = subtotal * DISCOUNT;
 
-    function calculatePrice() {
+    const unit = subtotal - discount;
 
-        const base = rooms[state.slide].price;
+    const total = unit * state.rooms;
 
-        const mainExtra =
+    return {
+      base,
 
-            Math.max(0, state.qty - 1) *
+      extras,
 
-            getBed(state.bed).add;
+      discount,
 
-        const extras = mainExtra + addonCost();
+      unit,
 
-        const subtotal = base + extras;
+      total,
+    };
+  }
 
-        const discount = subtotal * DISCOUNT;
-
-        const unit = subtotal - discount;
-
-        const total = unit * state.rooms;
-
-        return {
-
-            base,
-
-            extras,
-
-            discount,
-
-            unit,
-
-            total
-
-        };
-
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        DISPLAY PRICE
     ========================================== */
 
-    function renderPrice() {
+  function renderPrice() {
+    const amounts = calculatePrice();
 
-        const amounts = calculatePrice();
+    $("basePrice").textContent = peso(amounts.base);
 
-        $("basePrice").textContent = peso(amounts.base);
+    $("extraPrice").textContent = peso(amounts.extras);
 
-        $("extraPrice").textContent = peso(amounts.extras);
+    $("discountPrice").textContent = "−" + peso(amounts.discount);
 
-        $("discountPrice").textContent =
+    $("price").textContent = peso(amounts.unit);
 
-            "−" + peso(amounts.discount);
+    $("total").textContent = peso(amounts.total);
 
-        $("price").textContent = peso(amounts.unit);
+    const count = state.addons.reduce(
+      (sum, addon) => sum + addon.qty,
 
-        $("total").textContent = peso(amounts.total);
+      0,
+    );
 
-        const count = state.addons.reduce(
+    $("bedNote").textContent =
+      count > 0
+        ? `${count} additional bed(s): +${peso(addonCost())} before discount.`
+        : "Click Add Another Bed to customize your room.";
 
-            (sum, addon) => sum + addon.qty,
+    $("roomsMsg").textContent = "";
+  }
 
-            0
-
-        );
-
-        $("bedNote").textContent = count > 0
-
-            ? `${count} additional bed(s): +${peso(
-                addonCost()
-            )} before discount.`
-
-            : "Click Add Another Bed to customize your room.";
-
-        $("roomsMsg").textContent = "";
-
-    }
-
-
-    /* ==========================================
+  /* ==========================================
        BOOKING INFORMATION
     ========================================== */
 
-    $("bookBtn").addEventListener("click", () => {
+  $("bookBtn").addEventListener("click", () => {
+    const room = rooms[state.slide];
 
-        const room = rooms[state.slide];
+    const amounts = calculatePrice();
 
-        const amounts = calculatePrice();
+    const bookingData = {
+      roomName: room.name,
 
-        const bookingData = {
+      roomImage: room.image,
 
-            roomName: room.name,
+      roomPrice: room.price,
 
-            roomImage: room.image,
+      bedSize: getBed(state.bed).label,
 
-            roomPrice: room.price,
+      bedQuantity: state.qty,
 
-            bedSize: getBed(state.bed).label,
+      additionalBeds: state.addons.map((addon) => ({
+        bedSize: getBed(addon.bed).label,
 
-            bedQuantity: state.qty,
+        quantity: addon.qty,
 
-            additionalBeds: state.addons.map(addon => ({
+        price: getBed(addon.bed).add,
+      })),
 
-                bedSize: getBed(addon.bed).label,
+      numberOfRooms: state.rooms,
 
-                quantity: addon.qty,
+      extraPrice: amounts.extras,
 
-                price: getBed(addon.bed).add
+      discount: amounts.discount,
 
-            })),
+      total: amounts.total,
 
-            numberOfRooms: state.rooms,
+      createdAt: new Date().toISOString(),
+    };
 
-            extraPrice: amounts.extras,
+    try {
+      localStorage.setItem(
+        "ppowHotelBooking_v1",
 
-            discount: amounts.discount,
+        JSON.stringify(bookingData),
+      );
 
-            total: amounts.total,
+      $("roomsMsg").style.color = "#15803d";
 
-            createdAt: new Date().toISOString()
+      $("roomsMsg").textContent =
+        "Room selection saved. Redirecting to flight details...";
 
-        };
+      window.location.href = "booking-flight.html";
+    } catch (error) {
+      $("roomsMsg").style.color = "#dc2626";
 
-        try {
+      $("roomsMsg").textContent = "Unable to save your room selection.";
+    }
+  });
 
-            localStorage.setItem(
-
-                "ppowHotelBooking_v1",
-
-                JSON.stringify(bookingData)
-
-            );
-
-            $("roomsMsg").style.color = "#15803d";
-
-            $("roomsMsg").textContent =
-
-                "Room selection saved successfully.";
-
-            /*
-            Uncomment when your booking page is ready:
-
-            window.location.href = "booking-information.html";
-            */
-
-        } catch (error) {
-
-            $("roomsMsg").style.color = "#dc2626";
-
-            $("roomsMsg").textContent =
-
-                "Unable to save your room selection.";
-
-        }
-
-    });
-
-
-    /* ==========================================
+  /* ==========================================
        INITIALIZE
     ========================================== */
 
-    $("roomTotal").textContent = rooms.length;
+  $("roomTotal").textContent = rooms.length;
 
-    buildPagination();
+  buildPagination();
 
-    buildBeds();
+  buildBeds();
 
-    renderSlide();
+  renderSlide();
 
-    setQty(1);
+  setQty(1);
 
-    renderAddons();
+  renderAddons();
 
-    updateCustomerAccount();
-
+  updateCustomerAccount();
 });
