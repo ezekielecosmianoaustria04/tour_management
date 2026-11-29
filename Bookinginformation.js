@@ -28,6 +28,42 @@ document.addEventListener("DOMContentLoaded",()=>{
  function setPax(n){el.pax.value=Math.max(1,Math.min(MAX_PAX,Math.round(n)||1));validate();}
  el.up.addEventListener("click",()=>setPax(Number(el.pax.value)+1));el.down.addEventListener("click",()=>setPax(Number(el.pax.value)-1));
  el.pax.addEventListener("blur",()=>setPax(Number(el.pax.value)));[el.arrival,el.departure,el.pax].forEach(i=>i.addEventListener("input",validate));
- el.next.addEventListener("click",()=>{if(!validate())return;const info={bookedFlight:true,arrival:el.arrival.value,departure:el.departure.value,pax:Number(el.pax.value)};el.status.hidden=false;try{sessionStorage.setItem("bookingInfo",JSON.stringify(info));el.status.textContent="Flight details saved. Next: guest information.";}catch{el.status.textContent="Unable to save flight details. Please try again.";} });
+// ==========================================
+// CONTINUE TO GUEST INFORMATION
+// ==========================================
+
+el.next.addEventListener("click", () => {
+
+    if (!validate()) return;
+
+    const info = {
+        bookedFlight: true,
+        arrival: el.arrival.value,
+        departure: el.departure.value,
+        pax: Number(el.pax.value)
+    };
+
+    el.status.hidden = false;
+
+    try {
+
+        sessionStorage.setItem(
+            "bookingInfo",
+            JSON.stringify(info)
+        );
+
+        el.status.textContent = "Flight details saved.";
+
+        // Redirect to Guest Information
+        window.location.href = "guestinformation.html";
+
+    } catch (error) {
+
+        el.status.textContent =
+            "Unable to save flight details. Please try again.";
+
+    }
+
+});
  validate();
 });
