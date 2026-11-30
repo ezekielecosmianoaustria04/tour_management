@@ -2349,18 +2349,11 @@ function bindStaticActions() {
         const handler = function(event) { closeSummaryModal(); };
         el.addEventListener("click", handler);
     });
-    document.querySelectorAll('[data-action-click="17"]').forEach(el => {
-
+   document.querySelectorAll('[data-action-click="17"]').forEach(el => {
     const handler = function(event) {
-
-        event.preventDefault();
-
-        window.location.href = "hotelaccomodation.html";
-
+        confirmBookingSimulation();
     };
-
     el.addEventListener("click", handler);
-
 });
 }
 
@@ -2557,9 +2550,3 @@ if (document.readyState === "loading") {
     initializePlanner();
 
 }
-
-
-
-
-
-
