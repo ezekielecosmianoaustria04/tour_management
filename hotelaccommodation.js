@@ -846,15 +846,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         <select class="addon-select">
 
-<<<<<<< HEAD
-                            ${beds
-                              .map(
-                                (bed) => `
-
-                                <option value="${bed.id}"
-
-                                    ${bed.id === addon.bed ? "selected" : ""}>
-=======
                             ${beds.map(bed => `
 
                                 <option value="${bed.id}"
@@ -862,19 +853,12 @@ document.addEventListener("DOMContentLoaded", () => {
                                     ${bed.id === addon.bed
                                         ? "selected"
                                         : ""}>
->>>>>>> cb46b14 (Updated Tour Management System)
 
                                     ${bed.label} (+${peso(bed.add)})
 
                                 </option>
 
-<<<<<<< HEAD
-                            `,
-                              )
-                              .join("")}
-=======
                             `).join("")}
->>>>>>> cb46b14 (Updated Tour Management System)
 
                         </select>
 
