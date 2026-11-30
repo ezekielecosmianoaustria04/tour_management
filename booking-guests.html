@@ -123,19 +123,15 @@
       }
 
       .free-info {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin: 16px 0 0;
-        padding: 10px 16px;
-        background: #facc15;
+        margin: 14px 0 0;
+        padding: 0;
+        background: none;
+        border: none;
         color: #16365c;
-        border-radius: 12px;
-        font-size: 15px;
-        font-weight: 800;
-      }
-      .free-info i {
-        font-size: 18px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
       }
       .age-note {
         margin: 12px 0 0;
@@ -221,6 +217,31 @@
         font-size: 13px;
         color: #526b89;
         margin: 0;
+      }
+      .terms {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid #dbeafe;
+      }
+      .terms h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 6px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        color: #16365c;
+      }
+      .terms h3 i {
+        color: #2563eb;
+      }
+      .terms p {
+        margin: 0;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 400;
+        color: #526b89;
       }
 
       @media (max-width: 950px) {
@@ -309,6 +330,14 @@
 
             <p class="form-error" id="formError" role="alert"></p>
 
+            <section class="terms">
+              <h3><i class="bi bi-shield-check"></i> Terms and Conditions</h3>
+              <p>
+                Please read and understand our policies before proceeding to
+                payment.
+              </p>
+            </section>
+
             <div class="form-actions">
               <a href="booking-flight.html" class="back-link">
                 <i class="bi bi-arrow-left"></i> Back to flight details
@@ -331,6 +360,11 @@
           <div class="summary-block">
             <h3>FLIGHT</h3>
             <div id="flightSummary"></div>
+          </div>
+
+          <div class="summary-block">
+            <h3>ITINERARY</h3>
+            <div id="itinerarySummary"></div>
           </div>
 
           <div class="summary-block">
@@ -412,7 +446,15 @@
             `<p class="summary-empty">No room selected.</p>`;
         }
 
-        /* Summary: flight */
+        /* Summary: itinerary */
+        const nights = Math.max(
+          0,
+          Math.round(
+            (new Date(flight.departure) - new Date(flight.arrival)) / 86400000,
+          ),
+        );
+        $("itinerarySummary").innerHTML =
+          `<div class="summary-row"><span>Duration</span><strong>${nights} night(s) / ${nights + 1} day(s)</strong></div>`;
         $("flightSummary").innerHTML = `
           <div class="summary-row"><span>Arrival</span><strong>${fmt(flight.arrival)}</strong></div>
           <div class="summary-row"><span>Departure</span><strong>${fmt(flight.departure)}</strong></div>
