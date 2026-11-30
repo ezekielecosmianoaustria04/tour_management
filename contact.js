@@ -517,11 +517,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } else {
 
-<<<<<<< HEAD
-                account.href = "customer-account.html";
-=======
                 account.href = "login.html";
->>>>>>> cb46b14 (Updated Tour Management System)
 
                 account.title = "Login or Sign Up";
 
@@ -534,11 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 error
             );
 
-<<<<<<< HEAD
-            account.href = "customer-account.html";
-=======
             account.href = "login.html";
->>>>>>> cb46b14 (Updated Tour Management System)
 
         }
 
