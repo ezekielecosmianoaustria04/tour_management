@@ -36,13 +36,9 @@ body.about-page {
     );
 
     color: var(--navy);
-
     min-height: 100vh;
-
     padding-bottom: 65px;
-
     overflow: hidden;
-
 }
 
 #about-page *,
@@ -51,8 +47,7 @@ body.about-page {
     box-sizing: border-box;
 }
 
-.ppow-header [hidden],
-#about-page [hidden] {
+.about-page [hidden] {
     display: none !important;
 }
 
@@ -64,31 +59,23 @@ body.about-page {
 body.about-page > header.ppow-header {
 
     display: flex !important;
-
     flex-direction: row;
-
     align-items: center;
-
     justify-content: space-between;
 
     width: 100%;
-
     min-height: 76px;
 
     padding: 10px 2%;
-
     gap: 16px;
 
     background: #ffffff;
 
     position: sticky;
-
     top: 0;
-
     z-index: 1500;
 
     box-shadow: 0 3px 18px rgba(37, 99, 235, 0.08);
-
 }
 
 .ppow-header .nav-links a,
@@ -96,7 +83,6 @@ body.about-page > header.ppow-header {
 .ppow-header .customer-avatar-btn {
 
     transition: all 0.3s ease;
-
 }
 
 .ppow-header .nav-links a:hover,
@@ -104,11 +90,8 @@ body.about-page > header.ppow-header {
 .ppow-header .customer-avatar-btn:hover {
 
     background: #facc15;
-
     color: #16365c;
-
     border-color: #facc15;
-
 }
 
 
@@ -122,51 +105,36 @@ body.about-page > header.ppow-header {
 #about-page h4 {
 
     color: var(--navy);
-
     line-height: 1.3;
-
 }
 
 #about-page h2 {
 
     font-size: clamp(26px, 4vw, 40px);
-
     margin: 15px 0 25px;
-
     font-weight: 800;
-
 }
 
 #about-page p {
 
     color: var(--muted);
-
     line-height: 1.8;
-
     font-size: 15px;
-
 }
 
 #about-page .kicker {
 
     color: var(--blue);
-
     font-size: 12px;
-
     font-weight: 800;
-
     letter-spacing: 3px;
-
 }
 
 #about-page .section-description {
 
     max-width: 650px;
-
     margin: -10px auto 30px;
-
     text-align: center;
-
 }
 
 
@@ -184,15 +152,12 @@ body.about-page > header.ppow-header {
     );
 
     border: 1px solid #dbeafe;
-
     border-radius: 24px;
 
     backdrop-filter: blur(20px);
-
     -webkit-backdrop-filter: blur(20px);
 
     box-shadow: 0 12px 35px rgba(37, 99, 235, 0.08);
-
 }
 
 
@@ -205,15 +170,12 @@ body.about-page > header.ppow-header {
     position: relative;
 
     width: 100%;
-
     min-height: 390px;
 
     padding: 80px 20px;
 
     display: flex;
-
     justify-content: center;
-
     align-items: center;
 
     text-align: center;
@@ -221,9 +183,7 @@ body.about-page > header.ppow-header {
     background: #16365c;
 
     overflow: hidden;
-
     isolation: isolate;
-
 }
 
 
@@ -234,21 +194,15 @@ body.about-page > header.ppow-header {
 #about-page .about-hero-background {
 
     position: absolute;
-
-    top: 0;
-
-    left: 0;
+    inset: 0;
 
     width: 100%;
-
     height: 100%;
 
     object-fit: cover;
-
     object-position: center;
 
     z-index: 0;
-
 }
 
 
@@ -259,15 +213,12 @@ body.about-page > header.ppow-header {
 #about-page .about-hero-overlay {
 
     position: absolute;
-
     inset: 0;
 
     background: rgba(0, 20, 45, 0.35);
 
     z-index: 1;
-
     pointer-events: none;
-
 }
 
 
@@ -278,11 +229,9 @@ body.about-page > header.ppow-header {
 #about-page .hero-content {
 
     position: relative;
-
     z-index: 2;
 
     width: min(1000px, 100%);
-
 }
 
 #about-page .hero-content .kicker {
@@ -290,7 +239,6 @@ body.about-page > header.ppow-header {
     color: #facc15;
 
     animation: aboutFadeUp 0.7s ease both;
-
 }
 
 #about-page .hero-content h1 {
@@ -298,7 +246,6 @@ body.about-page > header.ppow-header {
     color: #ffffff;
 
     font-size: clamp(36px, 6vw, 68px);
-
     font-weight: 900;
 
     margin: 18px 0;
@@ -306,23 +253,18 @@ body.about-page > header.ppow-header {
     text-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
 
     animation: aboutFadeUp 0.8s ease both;
-
 }
 
 #about-page .hero-content h1 span {
-
     color: #facc15;
-
 }
 
 #about-page .hero-content p {
 
     color: #ffffff;
-
     font-size: 17px;
 
     animation: aboutFadeUp 0.9s ease both;
-
 }
 
 
@@ -333,25 +275,20 @@ body.about-page > header.ppow-header {
 #about-page .hero-button {
 
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 12px;
 
     padding: 14px 26px;
-
     margin-top: 25px;
 
     background: #facc15;
-
     color: #16365c;
 
     border-radius: 30px;
 
     font-size: 14px;
-
     font-weight: 800;
 
     text-decoration: none;
@@ -359,22 +296,20 @@ body.about-page > header.ppow-header {
     transition: all 0.3s ease;
 
     animation: aboutFadeUp 1s ease;
-
 }
 
 #about-page .hero-button:hover {
 
-    background: white;
+    background: #ffffff;
 
     transform: translateY(-4px);
 
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-
 }
 
 
 /* ==========================================
-   COMPANY INFORMATION SECTION
+   COMPANY INFORMATION
 ========================================== */
 
 #about-page .company-section {
@@ -382,37 +317,28 @@ body.about-page > header.ppow-header {
     width: min(1100px, 92%);
 
     margin: 65px auto;
-
     padding: 35px;
 
     display: grid;
-
     grid-template-columns: 1fr 1fr;
 
     gap: 35px;
-
     align-items: center;
 
     scroll-margin-top: 110px;
-
 }
 
 #about-page .company-content p {
-
     margin-bottom: 15px;
-
 }
 
 #about-page .company-image {
 
     position: relative;
-
     overflow: hidden;
 
     border-radius: 20px;
-
     background: #dbeafe;
-
 }
 
 #about-page .company-image img {
@@ -420,19 +346,16 @@ body.about-page > header.ppow-header {
     display: block;
 
     width: 100%;
-
     height: 320px;
 
     object-fit: cover;
 
     transition: transform 0.6s ease;
-
 }
 
 #about-page .company-image:hover img {
 
     transform: scale(1.05);
-
 }
 
 
@@ -445,7 +368,6 @@ body.about-page > header.ppow-header {
     position: absolute;
 
     bottom: 16px;
-
     left: 16px;
 
     padding: 15px 24px;
@@ -455,7 +377,6 @@ body.about-page > header.ppow-header {
     border-radius: 16px;
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
-
 }
 
 #about-page .year strong {
@@ -463,21 +384,15 @@ body.about-page > header.ppow-header {
     display: block;
 
     font-size: 32px;
-
     color: var(--blue);
-
     font-weight: 900;
-
 }
 
 #about-page .year span {
 
     color: var(--muted);
-
     font-size: 12px;
-
     font-weight: 700;
-
 }
 
 
@@ -493,7 +408,6 @@ body.about-page > header.ppow-header {
     width: min(1100px, 92%);
 
     margin: 65px auto;
-
 }
 
 
@@ -506,7 +420,6 @@ body.about-page > header.ppow-header {
     width: min(420px, 100%);
 
     margin: auto;
-
     padding: 35px 20px;
 
     border-color: #bfdbfe;
@@ -515,7 +428,6 @@ body.about-page > header.ppow-header {
         transform 0.35s ease,
         border-color 0.35s ease,
         box-shadow 0.35s ease;
-
 }
 
 #about-page .owner-card:hover {
@@ -525,17 +437,14 @@ body.about-page > header.ppow-header {
     border-color: #facc15;
 
     box-shadow: 0 15px 35px rgba(37, 99, 235, 0.12);
-
 }
 
 #about-page .owner-card h3 {
 
     font-size: 22px;
-
     font-weight: 800;
 
     margin-bottom: 15px;
-
 }
 
 
@@ -549,11 +458,9 @@ body.about-page > header.ppow-header {
     position: relative;
 
     display: grid;
-
     place-items: center;
 
     border-radius: 50%;
-
     overflow: hidden;
 
     background: linear-gradient(
@@ -569,38 +476,30 @@ body.about-page > header.ppow-header {
     margin: 0 auto 20px;
 
     transition: all 0.35s ease;
-
 }
 
 #about-page .owner-photo {
 
     width: 165px;
-
     height: 165px;
-
 }
 
 #about-page .team-photo {
 
     width: 110px;
-
     height: 110px;
-
 }
 
 #about-page .owner-photo img,
 #about-page .team-photo img {
 
     position: absolute;
-
     inset: 0;
 
     width: 100%;
-
     height: 100%;
 
     object-fit: cover;
-
     object-position: center;
 
     display: block;
@@ -608,7 +507,6 @@ body.about-page > header.ppow-header {
     z-index: 2;
 
     transition: transform 0.5s ease;
-
 }
 
 #about-page .owner-card:hover .owner-photo,
@@ -617,14 +515,12 @@ body.about-page > header.ppow-header {
     border-color: #facc15;
 
     box-shadow: 0 0 0 7px rgba(250, 204, 21, 0.12);
-
 }
 
 #about-page .owner-card:hover img,
 #about-page .team-card:hover img {
 
     transform: scale(1.08);
-
 }
 
 
@@ -639,19 +535,16 @@ body.about-page > header.ppow-header {
     font-size: 45px;
 
     z-index: 1;
-
 }
 
 #about-page .owner-photo .photo-placeholder {
 
     font-size: 70px;
-
 }
 
 #about-page img.image-missing {
 
     visibility: hidden;
-
 }
 
 
@@ -665,32 +558,26 @@ body.about-page > header.ppow-header {
     display: inline-block;
 
     color: #1d4ed8;
-
     background: #dbeafe;
 
     border: 1px solid #bfdbfe;
-
     border-radius: 30px;
 
     padding: 8px 14px;
 
     font-size: 12px;
-
     font-weight: 700;
 
     transition: all 0.3s ease;
-
 }
 
 #about-page .owner-card:hover .position,
 #about-page .team-card:hover span {
 
     background: #facc15;
-
     color: #16365c;
 
     border-color: #facc15;
-
 }
 
 
@@ -701,11 +588,9 @@ body.about-page > header.ppow-header {
 #about-page .team-group {
 
     margin: 35px auto;
-
     padding: 30px 12px;
 
     border-top: 1px solid #bfdbfe;
-
 }
 
 #about-page .team-group h3 {
@@ -715,23 +600,17 @@ body.about-page > header.ppow-header {
     margin: 0 0 28px;
 
     font-size: 21px;
-
     font-weight: 800;
-
 }
 
 #about-page .team-grid {
 
     display: flex;
-
     justify-content: center;
-
     align-items: stretch;
-
     flex-wrap: wrap;
 
     gap: 20px;
-
 }
 
 
@@ -746,14 +625,12 @@ body.about-page > header.ppow-header {
     padding: 28px 14px;
 
     position: relative;
-
     overflow: hidden;
 
     transition:
         transform 0.35s ease,
         border-color 0.35s ease,
         box-shadow 0.35s ease;
-
 }
 
 #about-page .team-card h4 {
@@ -765,9 +642,7 @@ body.about-page > header.ppow-header {
     color: var(--navy);
 
     font-size: 16px;
-
     font-weight: 800;
-
 }
 
 #about-page .team-card:hover {
@@ -777,7 +652,6 @@ body.about-page > header.ppow-header {
     border-color: #facc15;
 
     box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
-
 }
 
 
@@ -790,7 +664,6 @@ body.about-page > header.ppow-header {
     content: "";
 
     position: absolute;
-
     inset: 0;
 
     background: linear-gradient(
@@ -805,13 +678,454 @@ body.about-page > header.ppow-header {
     transition: transform 0.65s ease;
 
     pointer-events: none;
-
 }
 
 #about-page .team-card:hover::before {
 
     transform: translateX(110%);
+}
 
+
+/* ==========================================
+   COMPANY POLICIES SECTION
+========================================== */
+
+#about-page .company-policies {
+
+    width: min(1000px, 92%);
+
+    margin: 65px auto;
+
+    scroll-margin-top: 110px;
+}
+
+#about-page .policy-heading {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+/* ==========================================
+   POLICY CARDS
+========================================== */
+
+#about-page .policy-card {
+
+    margin-bottom: 20px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    scroll-margin-top: 110px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+#about-page .policy-card:hover {
+
+    border-color: #facc15;
+
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+#about-page .policy-card.open {
+
+    border-color: #facc15;
+}
+
+
+/* ==========================================
+   POLICY TOGGLE BUTTON
+========================================== */
+
+#about-page .policy-toggle {
+
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    width: 100%;
+
+    padding: 24px;
+
+    background: transparent;
+
+    color: #16365c;
+
+    border: none;
+
+    text-align: left;
+
+    font: inherit;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+#about-page .policy-toggle:hover {
+
+    background: #fef9c3;
+}
+
+#about-page .policy-card.open .policy-toggle {
+
+    background: #fef9c3;
+}
+
+#about-page .policy-toggle:focus-visible {
+
+    outline: 3px solid #2563eb;
+    outline-offset: -4px;
+}
+
+
+/* ==========================================
+   POLICY ICON
+========================================== */
+
+#about-page .policy-icon {
+
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 16px;
+
+    background: #dbeafe;
+    color: #2563eb;
+
+    font-size: 28px;
+
+    transition: all 0.3s ease;
+}
+
+#about-page .policy-toggle:hover .policy-icon,
+#about-page .policy-card.open .policy-icon {
+
+    background: #facc15;
+    color: #16365c;
+}
+
+
+/* ==========================================
+   POLICY TITLE
+========================================== */
+
+#about-page .policy-title {
+
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+#about-page .policy-title strong {
+
+    font-size: 20px;
+    font-weight: 800;
+
+    color: #16365c;
+}
+
+#about-page .policy-title small {
+
+    font-size: 13px;
+
+    color: #526b89;
+
+    line-height: 1.5;
+}
+
+#about-page .policy-arrow {
+
+    font-size: 19px;
+
+    color: #2563eb;
+
+    transition: transform 0.3s ease;
+}
+
+#about-page .policy-card.open .policy-arrow {
+
+    transform: rotate(180deg);
+}
+
+
+/* ==========================================
+   POLICY CONTENT
+========================================== */
+
+#about-page .policy-content {
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-top: 1px solid #dbeafe;
+
+    animation: policyFadeIn 0.35s ease both;
+}
+
+#about-page .policy-content > p {
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+}
+
+#about-page .policy-intro {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 15px;
+}
+
+#about-page .policy-intro > i {
+
+    color: #2563eb;
+
+    font-size: 32px;
+}
+
+#about-page .policy-intro h3 {
+
+    font-size: 18px;
+
+    margin-bottom: 5px;
+}
+
+#about-page .policy-intro p {
+
+    font-size: 13px;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   INDIVIDUAL POLICY ITEMS
+========================================== */
+
+#about-page .policy-item {
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #e5edf8;
+}
+
+#about-page .policy-item h4 {
+
+    color: #16365c;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    margin-bottom: 12px;
+}
+
+#about-page .policy-item p {
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 10px;
+}
+
+#about-page .policy-item p:last-child {
+
+    margin-bottom: 0;
+}
+
+#about-page .policy-item ul {
+
+    padding-left: 25px;
+
+    margin: 12px 0;
+
+    color: #526b89;
+
+    list-style-type: disc;
+}
+
+#about-page .policy-item li {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin-bottom: 7px;
+}
+
+#about-page .policy-item li::marker {
+
+    color: #2563eb;
+}
+
+
+/* ==========================================
+   NO REFUND POLICY
+========================================== */
+
+#about-page .refund-policy {
+
+    padding: 22px;
+
+    margin: 20px 0;
+
+    background: #fffbeb;
+
+    border: 1px solid #fde68a;
+    border-left: 4px solid #facc15;
+
+    border-radius: 12px;
+}
+
+#about-page .refund-heading {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+#about-page .refund-heading i {
+
+    color: #a16207;
+
+    font-size: 21px;
+}
+
+#about-page .refund-heading h4 {
+
+    color: #854d0e;
+
+    margin: 0;
+}
+
+
+/* ==========================================
+   POLICY REFERENCE
+========================================== */
+
+#about-page .policy-reference {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    margin-top: 25px;
+
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+#about-page .policy-reference > i {
+
+    font-size: 25px;
+
+    color: #2563eb;
+}
+
+#about-page .policy-reference strong {
+
+    display: block;
+
+    color: #16365c;
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+}
+
+#about-page .policy-reference a {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+#about-page .policy-reference a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   CLOSE POLICY BUTTON
+========================================== */
+
+#about-page .policy-close {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 25px 0 0 auto;
+
+    padding: 12px 24px;
+
+    background: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#about-page .policy-close:hover {
+
+    background: #facc15;
+    color: #16365c;
+
+    transform: translateY(-3px);
 }
 
 
@@ -828,28 +1142,23 @@ body.about-page > header.ppow-header {
     margin: 40px auto 0;
 
     padding: 45px 20px;
-
 }
 
 #about-page .about-contact h2 {
 
     margin-bottom: 15px;
-
 }
 
 #about-page .about-contact a {
 
     display: inline-flex;
-
     justify-content: center;
-
     align-items: center;
 
     gap: 12px;
 
     background: var(--blue);
-
-    color: white;
+    color: #ffffff;
 
     border-radius: 30px;
 
@@ -860,33 +1169,27 @@ body.about-page > header.ppow-header {
     text-decoration: none;
 
     font-size: 14px;
-
     font-weight: 800;
 
     transition: all 0.3s ease;
-
 }
 
 #about-page .about-contact a:hover {
 
     background: #facc15;
-
     color: #16365c;
 
     transform: translateY(-3px);
-
 }
 
 #about-page .about-contact a i {
 
     transition: transform 0.3s ease;
-
 }
 
 #about-page .about-contact a:hover i {
 
     transform: translateX(5px);
-
 }
 
 
@@ -901,13 +1204,11 @@ body.about-page > footer {
     padding: 40px 20px;
 
     background: #e0edff;
-
     color: #16365c;
 
     text-align: center;
 
     border-top: 1px solid #bfdbfe;
-
 }
 
 body.about-page footer .footer-brand {
@@ -915,11 +1216,9 @@ body.about-page footer .footer-brand {
     color: #1d4ed8;
 
     font-size: 21px;
-
     font-weight: 800;
 
     margin-bottom: 10px;
-
 }
 
 body.about-page footer p {
@@ -929,12 +1228,52 @@ body.about-page footer p {
     font-size: 13px;
 
     margin: 7px 0;
-
 }
 
 
 /* ==========================================
-   FADE UP ANIMATION
+   FOOTER POLICY LINKS
+========================================== */
+
+body.about-page .footer-policy-links {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+body.about-page .footer-policy-links a {
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+body.about-page .footer-policy-links a:hover {
+
+    color: #16365c;
+
+    text-decoration: underline;
+}
+
+body.about-page .footer-policy-links span {
+
+    color: #93b5e8;
+}
+
+
+/* ==========================================
+   ANIMATIONS
 ========================================== */
 
 @keyframes aboutFadeUp {
@@ -944,7 +1283,6 @@ body.about-page footer p {
         opacity: 0;
 
         transform: translateY(25px);
-
     }
 
     to {
@@ -952,9 +1290,24 @@ body.about-page footer p {
         opacity: 1;
 
         transform: translateY(0);
+    }
+}
 
+@keyframes policyFadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-8px);
     }
 
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
 }
 
 
@@ -971,7 +1324,6 @@ body.about-page footer p {
     transition:
         opacity 0.7s ease,
         transform 0.7s ease;
-
 }
 
 #about-page .scroll-reveal.visible {
@@ -979,14 +1331,12 @@ body.about-page footer p {
     opacity: 1;
 
     transform: translateY(0);
-
 }
 
 #about-page .team-card.scroll-reveal.visible:hover,
 #about-page .owner-card.scroll-reveal.visible:hover {
 
     transform: translateY(-7px);
-
 }
 
 
@@ -999,21 +1349,17 @@ body.about-page footer p {
     #about-page .company-section {
 
         padding: 25px;
-
         gap: 25px;
-
     }
 
     #about-page .company-image img {
 
         height: 280px;
-
     }
 
     #about-page .team-card {
 
         width: min(220px, 100%);
-
     }
 
 }
@@ -1032,13 +1378,11 @@ body.about-page footer p {
         padding: 22px;
 
         margin: 40px auto;
-
     }
 
     #about-page .company-image img {
 
         height: 240px;
-
     }
 
     #about-page .about-hero {
@@ -1046,38 +1390,68 @@ body.about-page footer p {
         min-height: 340px;
 
         padding: 50px 20px;
-
     }
 
     #about-page .hero-content p {
 
         font-size: 14px;
-
     }
 
     #about-page .owner-section,
-    #about-page .team-section {
+    #about-page .team-section,
+    #about-page .company-policies {
 
         margin: 45px auto;
-
     }
 
     #about-page .team-card {
 
         width: min(210px, 100%);
-
     }
 
     #about-page .team-grid {
 
         gap: 15px;
-
     }
 
     #about-page .team-group {
 
         padding: 25px 5px;
+    }
 
+    #about-page .policy-toggle {
+
+        padding: 18px;
+
+        gap: 12px;
+    }
+
+    #about-page .policy-icon {
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 23px;
+    }
+
+    #about-page .policy-title strong {
+
+        font-size: 17px;
+    }
+
+    #about-page .policy-title small {
+
+        font-size: 11px;
+    }
+
+    #about-page .policy-content {
+
+        padding: 20px;
+    }
+
+    #about-page .policy-intro {
+
+        padding: 15px;
     }
 
 }
@@ -1096,7 +1470,6 @@ body.about-page footer p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         gap: 12px;
-
     }
 
     #about-page .team-card {
@@ -1104,15 +1477,12 @@ body.about-page footer p {
         width: 100%;
 
         padding: 20px 8px;
-
     }
 
     #about-page .team-photo {
 
         width: 85px;
-
         height: 85px;
-
     }
 
     #about-page .team-card span {
@@ -1120,13 +1490,49 @@ body.about-page footer p {
         font-size: 10px;
 
         padding: 7px 9px;
-
     }
 
     #about-page .team-card h4 {
 
         font-size: 13px;
+    }
 
+    #about-page .policy-toggle {
+
+        padding: 15px;
+
+        gap: 10px;
+    }
+
+    #about-page .policy-title strong {
+
+        font-size: 15px;
+    }
+
+    #about-page .policy-content {
+
+        padding: 16px;
+    }
+
+    #about-page .policy-item h4 {
+
+        font-size: 15px;
+    }
+
+    #about-page .policy-item p,
+    #about-page .policy-item li {
+
+        font-size: 13px;
+    }
+
+    #about-page .refund-policy {
+
+        padding: 15px;
+    }
+
+    #about-page .policy-close {
+
+        width: 100%;
     }
 
 }
@@ -1141,7 +1547,6 @@ body.about-page footer p {
     html {
 
         scroll-behavior: auto;
-
     }
 
     #about-page *,
@@ -1149,9 +1554,7 @@ body.about-page footer p {
     #about-page *::after {
 
         transition: none !important;
-
         animation: none !important;
-
     }
 
     #about-page .scroll-reveal {
@@ -1159,7 +1562,6 @@ body.about-page footer p {
         opacity: 1;
 
         transform: none;
-
     }
 
 }

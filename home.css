@@ -3334,3 +3334,165 @@ body > footer p,body > footer .copyright{color:var(--muted)}
 .fb-watch-link:hover { background:#facc15; color:#16365c; }
 @media(max-width:768px) { #facebook-videos .facebook-video-grid { grid-template-columns:repeat(5,220px); min-width:max-content; gap:14px; } .fb-gallery-container { scroll-snap-type:x mandatory; } .fb-video-card { scroll-snap-align:start; } }
 @media(prefers-reduced-motion:reduce) { .fb-video-card { transition:none; } }
+
+/* EXCLUSIVE TRIP — below Travel Video Gallery */
+#home-page .exclusive-trip-section { width:100%; background:#fff; padding: clamp(48px,7vw,110px) 5%; }
+#home-page .exclusive-trip-inner { max-width:1650px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,95px); align-items:center; }
+#home-page .exclusive-trip-photo { min-width:0; overflow:hidden; border-radius:10px; background:#dbeafe; box-shadow:0 12px 35px rgba(0,0,0,.09); }
+#home-page .exclusive-trip-photo img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; transition:transform .6s ease; }
+#home-page .exclusive-trip-photo:hover img { transform:scale(1.035); }
+#home-page .exclusive-trip-copy { min-width:0; }
+#home-page .exclusive-trip-copy h2 { font-family:Georgia,'Times New Roman',serif; font-size:clamp(32px,3.6vw,62px); line-height:1.16; font-weight:500; color:#242424; margin:0 0 28px; }
+#home-page .exclusive-trip-copy p { font-size:clamp(15px,1.2vw,20px); line-height:1.65; color:#526174; margin:0 0 12px; }
+#home-page .exclusive-trip-button { display:inline-flex; align-items:center; justify-content:center; margin-top:20px; padding:20px 42px; border-radius:10px; background:#c5a45b; color:#fff; font-size:16px; font-weight:800; letter-spacing:1.5px; text-decoration:none; box-shadow:0 6px 18px #c5a45b33; transition:background .25s,color .25s,transform .25s; }
+#home-page .exclusive-trip-button:hover { background:#facc15; color:#16365c; transform:translateY(-3px); }
+#home-page .exclusive-trip-button:focus-visible { outline:3px solid #2563eb; outline-offset:4px; }
+@media(max-width:800px) { #home-page .exclusive-trip-inner { grid-template-columns:1fr; } #home-page .exclusive-trip-section { padding:48px 5%; } }
+@media(prefers-reduced-motion:reduce) { #home-page .exclusive-trip-section * { transition:none; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* EXCLUSIVE TRIP — FINAL DESIGN */
+
+#home-page .exclusive-trip-section {
+    background: #f0f7ff;
+    padding: 80px 5%;
+    font-family: inherit;
+}
+
+#home-page .exclusive-trip-inner {
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+#home-page .exclusive-trip-photo {
+    overflow: hidden;
+    border: 2px solid #dbeafe;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.12);
+    transition: all 0.3s ease;
+}
+
+#home-page .exclusive-trip-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+#home-page .exclusive-trip-photo:hover {
+    border-color: #facc15;
+}
+
+#home-page .exclusive-trip-photo:hover img {
+    transform: scale(1.05);
+}
+
+#home-page .exclusive-trip-copy h2 {
+    font-family: inherit;
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: #16365c;
+    margin-bottom: 24px;
+}
+
+#home-page .exclusive-trip-copy p {
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #526b89;
+    margin-bottom: 15px;
+}
+
+#home-page .exclusive-trip-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px;
+    margin-top: 18px;
+    background: #2563eb;
+    color: #ffffff;
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#home-page .exclusive-trip-button:hover,
+#home-page .exclusive-trip-button:active,
+#home-page .exclusive-trip-button:focus-visible {
+    background: #facc15;
+    border-color: #facc15;
+    color: #16365c;
+}
+
+#home-page .exclusive-trip-button:hover {
+    transform: translateY(-4px);
+}
+
+#home-page .exclusive-trip-button:active {
+    transform: translateY(0);
+}
+
+#home-page .exclusive-trip-button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+    #home-page .exclusive-trip-inner {
+        gap: 35px;
+    }
+
+    #home-page .exclusive-trip-section {
+        padding: 60px 5%;
+    }
+}
+
+@media (max-width: 800px) {
+    #home-page .exclusive-trip-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    #home-page .exclusive-trip-section {
+        padding: 45px 5%;
+    }
+}
+
+@media (max-width: 480px) {
+    #home-page .exclusive-trip-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home-page .exclusive-trip-section * {
+        transition: none;
+    }
+}
