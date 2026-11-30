@@ -240,6 +240,7 @@ body.custom-trip-planner-page .planner-save-hint {
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 /* Shared header uses home.css, without page-specific overrides. */
 =======
 /* Homepage header */
@@ -472,6 +473,9 @@ body.custom-trip-planner-page > header.navbar.ppow-header {display:flex !importa
 .ppow-header .nav-links a,.ppow-header .header-icon,.ppow-header .customer-avatar-btn{transition:background-color .3s,color .3s,border-color .3s;}
 .ppow-header .nav-links a:hover,.ppow-header .header-icon:hover,.ppow-header .customer-avatar-btn:hover{background:#facc15;color:#16365c;border-color:#facc15;}
 >>>>>>> 17464f7 (Updated Tour Management System)
+=======
+/* Shared header uses home.css, without page-specific overrides. */
+>>>>>>> cb46b14 (Updated Tour Management System)
 body.custom-trip-planner-page > footer{width:100%;padding:40px 6%;text-align:center;background:#e0edff;color:#16365c;border-top:1px solid #bfdbfe;}
 body.custom-trip-planner-page > footer .footer-brand{font-size:21px;font-weight:800;color:#1d4ed8;}
 /* Palawan hero photo: change filename here */
@@ -483,6 +487,9 @@ body.custom-trip-planner-page .planner-progress-bar{background:linear-gradient(9
 body.custom-trip-planner-page .planner-back-link:hover{background:#facc15;color:#16365c;}
 body.custom-trip-planner-page .planner-back-link{transition:background .3s,color .3s;}
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> cb46b14 (Updated Tour Management System)
 
 /* Responsive workspace: prevent Bootstrap/Tailwind grid collisions */
 body.custom-trip-planner-page > main {width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(12px,2vw,32px);min-width:0;}
@@ -495,5 +502,8 @@ body.custom-trip-planner-page > main {width:100%;max-width:1440px;margin:0 auto;
 
 #plannerProgressBar { width: 0%; }
 .ppow-header .customer-avatar-fallback[hidden] { display:none !important; }
+<<<<<<< HEAD
 =======
 >>>>>>> 17464f7 (Updated Tour Management System)
+=======
+>>>>>>> cb46b14 (Updated Tour Management System)
