@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puerto Princesa of Wonder Services</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <div class="brand" onclick="goPage1()"><img class="logo" src="logo.png" alt="logo"><div class="bt"><b>Puerto Princesa of Wonder</b><span>Services Cooperative Travel and Tours</span></div></div>
+  <nav><a href="#page-1" onclick="goPage1()">Home</a><a href="#page-1" onclick="goPage1()">Trip Planner</a><a href="#page-1" onclick="goPage1()">Local Destinations</a><a href="#page-1" onclick="goPage1()">Beyond the Philippines</a><a href="#page-1" onclick="goPage1()">About</a><a href="#page-1" onclick="goPage1()">Contact</a></nav>
+  <div class="tools">
+    <button class="ic" onclick="toggleSearch()" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#333" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="ic user" onclick="alert('Login page coming soon')" aria-label="Account"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.6 3.8-7 8.5-7s8.5 2.4 8.5 7z"/></svg></button>
+  </div>
+</header>
+<div class="sbar" id="sbar" hidden><div class="search"><input id="q" placeholder="Search a location (e.g. El Nido, Baguio, Cebu)"><button class="btn" onclick="goPage1()">Search</button></div></div>
+<main id="app"></main>
+<script src="script.js"></script>
+</body></html>
