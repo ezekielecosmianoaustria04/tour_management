@@ -1,5 +1,10 @@
 "use strict";
 
+
+
+localStorage.setItem("ppowCustomerLoggedIn_v1", "true");
+
+window.location.href = "./customer-account.html";
 /* ==========================================
    LOCAL STORAGE KEYS
 ========================================== */

@@ -4,6 +4,21 @@
     "use strict";
 
     /* ==========================================
+       CUSTOMER LOGIN PROTECTION
+    ========================================== */
+
+    const isLoggedIn =
+        localStorage.getItem("ppowCustomerLoggedIn_v1") === "true";
+
+    if (!isLoggedIn) {
+
+        window.location.replace("./login.html");
+
+        return;
+
+    }
+
+    /* ==========================================
        HELPER FUNCTIONS
     ========================================== */
 
@@ -1939,18 +1954,19 @@
 
         /* DEMO LOGOUT */
 
-        $("logoutBtn").addEventListener("click", () => {
+       $("logoutBtn").addEventListener("click", () => {
 
-            if (confirm("Exit the demo customer account?")) {
+    if (confirm("Are you sure you want to logout?")) {
 
-                sessionStorage.removeItem("currentCustomer");
-                localStorage.removeItem("ppowCustomerLoggedIn_v1");
+        sessionStorage.removeItem("currentCustomer");
 
-                location.href = "login.html";
+        localStorage.removeItem("ppowCustomerLoggedIn_v1");
 
-            }
+        window.location.replace("./login.html");
 
-        });
+    }
+
+});
 
 
         initializeHeader();
