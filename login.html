@@ -6,7 +6,14 @@
     <title>Login & Sign Up | Puerto Princesa of Wonder</title>
 
     <link rel="stylesheet" href="login.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="login.js" defer></script>
+    <style>
+        .otp-boxes { display: flex; gap: 10px; justify-content: center; margin: 8px 0 14px; }
+        .otp-digit { width: 52px; height: 58px; text-align: center; font-size: 24px; font-weight: 700;
+                     border: 1px solid #cbdcf1; border-radius: 12px; background: #fff; color: #16365c; }
+        .otp-digit:focus { outline: 3px solid #93c5fd; outline-offset: 2px; }
+    </style>
 </head>
 
 <body>
@@ -146,9 +153,57 @@
 
                     </div>
 
+                    <!-- RECAPTCHA -->
+                    <!-- Google official test key (always passes). Replace with your real site key before going live. -->
+                    <div class="g-recaptcha"
+                         data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                         style="margin:0 0 16px;"></div>
+
                     <button type="submit" class="submit-btn">
                         Login
                     </button>
+
+                </form>
+
+                <!-- OTP VERIFICATION -->
+                <form id="otpForm" hidden>
+
+                    <div class="form-group">
+
+                        <label>
+                            Verification Code
+                        </label>
+
+                        <div class="otp-boxes">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                        </div>
+
+                    </div>
+
+                    <p style="font-size:13px;color:#526b89;margin:0 0 16px;">
+                        Code sent to your phone <strong id="otpSentTo"></strong>.
+                        It expires in 5 minutes.
+                    </p>
+
+                    <button type="submit" class="submit-btn">
+                        Verify and Login
+                    </button>
+
+                    <div class="forgot-password">
+
+                        <button type="button" id="otpResend">
+                            Resend code
+                        </button>
+
+                        <button type="button" id="otpCancel">
+                            Back to login
+                        </button>
+
+                    </div>
 
                 </form>
 
