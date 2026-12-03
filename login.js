@@ -1,10 +1,5 @@
 "use strict";
 
-
-
-localStorage.setItem("ppowCustomerLoggedIn_v1", "true");
-
-window.location.href = "./customer-account.html";
 /* ==========================================
    LOCAL STORAGE KEYS
 ========================================== */
@@ -20,12 +15,14 @@ const REGISTERED_USERS_KEY = "ppowRegisteredUsers_v1";
 
 const ADMIN_CREDENTIALS = {
     email: "jeannyveve.cusi@yahoo.com",
-    password: "admin123"
+    password: "admin123",
+    phone: "09171234567"
 };
 
 const CUSTOMER_CREDENTIALS = {
     email: "xennkunn@gmail.com",
-    password: "user1234"
+    password: "user1234",
+    phone: "09181234567"
 };
 
 /* ==========================================
@@ -561,6 +558,314 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ==========================================
+       OTP VERIFICATION (ADMIN AND CUSTOMER LOGIN)
+    ========================================== */
+
+    const OTP_LENGTH = 5;
+    const OTP_EXPIRY_MS = 5 * 60 * 1000;
+    const OTP_MAX_ATTEMPTS = 3;
+    const OTP_RESEND_COOLDOWN_MS = 30 * 1000;
+
+    /* DEMO ONLY: no SMS service is connected yet, so the code is always 12345.
+       Replace generateOtpCode() and sendOtpCode() with the real backend later. */
+    const OTP_DEMO_CODE = "12345";
+
+    const otpForm = document.getElementById("otpForm");
+    const otpBoxes = Array.from(document.querySelectorAll(".otp-digit"));
+    const otpSentTo = document.getElementById("otpSentTo");
+    const otpResend = document.getElementById("otpResend");
+    const otpCancel = document.getElementById("otpCancel");
+
+    /* Kept in memory only, never in localStorage */
+    let pendingOtp = null;
+    let resendAvailableAt = 0;
+
+    function generateOtpCode() {
+
+        return OTP_DEMO_CODE;
+
+    }
+
+    function maskPhone(phone) {
+
+        const digits = String(phone || "").replace(/\D/g, "");
+
+        if (digits.length < 4) {
+            return "****";
+        }
+
+        const hidden = "*".repeat(Math.max(0, digits.length - 6));
+
+        return digits.slice(0, 4) + hidden + digits.slice(-2);
+
+    }
+
+    /* Replace this body with a call to your backend (SMS API).
+       The code must be sent by the server, never generated only in the browser. */
+    async function sendOtpCode(phone, code) {
+
+        console.log("Verification code sent to", maskPhone(phone));
+
+        return true;
+
+    }
+
+    function getOtpValue() {
+
+        return otpBoxes.map(box => box.value).join("");
+
+    }
+
+    function clearOtpBoxes() {
+
+        otpBoxes.forEach(box => {
+            box.value = "";
+        });
+
+    }
+
+    /* Move between boxes automatically, handle backspace and paste */
+    otpBoxes.forEach((box, index) => {
+
+        box.addEventListener("input", () => {
+
+            box.value = box.value.replace(/\D/g, "").slice(-1);
+
+            if (box.value && index < otpBoxes.length - 1) {
+                otpBoxes[index + 1].focus();
+            }
+
+        });
+
+        box.addEventListener("keydown", event => {
+
+            if (event.key === "Backspace" && !box.value && index > 0) {
+                otpBoxes[index - 1].focus();
+            }
+
+        });
+
+        box.addEventListener("paste", event => {
+
+            event.preventDefault();
+
+            const digits = (event.clipboardData.getData("text") || "")
+                .replace(/\D/g, "")
+                .slice(0, OTP_LENGTH);
+
+            digits.split("").forEach((digit, i) => {
+                otpBoxes[i].value = digit;
+            });
+
+            otpBoxes[Math.min(digits.length, OTP_LENGTH - 1)].focus();
+
+        });
+
+    });
+
+    /* Captcha tokens are single-use, so reset the widget after each attempt */
+    function resetCaptcha() {
+
+        try {
+
+            if (window.grecaptcha) {
+                grecaptcha.reset();
+            }
+
+        } catch (error) {
+
+            console.error("reCAPTCHA reset error:", error);
+
+        }
+
+    }
+
+    function showOtpStep(show) {
+
+        Array.from(loginPanel.children).forEach(element => {
+
+            if (element !== otpForm) {
+                element.hidden = show;
+            }
+
+        });
+
+        if (!show) {
+            resetCaptcha();
+        }
+
+        otpForm.hidden = !show;
+
+        if (show) {
+
+            formTitle.textContent = "Verify Your Login";
+
+            formSubtitle.textContent =
+                "Enter the verification code to continue.";
+
+        } else {
+
+            formTitle.textContent = "Welcome!";
+
+            formSubtitle.textContent =
+                "Log in to your account to continue.";
+
+        }
+
+    }
+
+    async function requestOtp(phone, onVerified) {
+
+        clearMessage();
+
+        const code = generateOtpCode();
+
+        pendingOtp = {
+            code: code,
+            phone: phone,
+            onVerified: onVerified,
+            expiresAt: Date.now() + OTP_EXPIRY_MS,
+            attempts: 0
+        };
+
+        try {
+
+            await sendOtpCode(phone, code);
+
+        } catch (error) {
+
+            console.error("OTP send error:", error);
+
+            pendingOtp = null;
+
+            showMessage("Unable to send the verification code. Please try again.");
+
+            return;
+
+        }
+
+        resendAvailableAt = Date.now() + OTP_RESEND_COOLDOWN_MS;
+
+        otpSentTo.textContent = maskPhone(phone);
+
+        clearOtpBoxes();
+
+        showOtpStep(true);
+
+        otpBoxes[0].focus();
+
+        showMessage("A verification code was sent to your phone number.", "success");
+
+    }
+
+    function completeAdminLogin() {
+
+        saveStorage(ADMIN_SESSION_KEY, true);
+
+        saveStorage(CUSTOMER_SESSION_KEY, false);
+
+        localStorage.removeItem(CUSTOMER_PROFILE_KEY);
+
+        window.location.href = "admin.html";
+
+    }
+
+    otpForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        clearMessage();
+
+        if (!pendingOtp) {
+
+            showOtpStep(false);
+
+            return;
+
+        }
+
+        if (Date.now() > pendingOtp.expiresAt) {
+
+            showMessage("This code has expired. Please request a new one.");
+
+            return;
+
+        }
+
+        const entered = getOtpValue();
+
+        if (!new RegExp(`^\\d{${OTP_LENGTH}}$`).test(entered)) {
+
+            showMessage("Please enter the 5-digit code.");
+
+            return;
+
+        }
+
+        if (entered !== pendingOtp.code) {
+
+            pendingOtp.attempts++;
+
+            const left = OTP_MAX_ATTEMPTS - pendingOtp.attempts;
+
+            if (left <= 0) {
+
+                pendingOtp = null;
+
+                showOtpStep(false);
+
+                showMessage("Too many incorrect attempts. Please log in again.");
+
+                return;
+
+            }
+
+            showMessage("Incorrect code. " + left + " attempt(s) left.");
+
+            return;
+
+        }
+
+        const finish = pendingOtp.onVerified;
+
+        pendingOtp = null;
+
+        finish();
+
+    });
+
+    otpResend.addEventListener("click", () => {
+
+        if (!pendingOtp) return;
+
+        const wait = resendAvailableAt - Date.now();
+
+        if (wait > 0) {
+
+            showMessage(
+                "Please wait " + Math.ceil(wait / 1000) +
+                " seconds before requesting a new code."
+            );
+
+            return;
+
+        }
+
+        requestOtp(pendingOtp.phone, pendingOtp.onVerified);
+
+    });
+
+    otpCancel.addEventListener("click", () => {
+
+        pendingOtp = null;
+
+        showOtpStep(false);
+
+        clearMessage();
+
+    });
+
+    /* ==========================================
        LOGIN FORM
     ========================================== */
 
@@ -578,6 +883,30 @@ document.addEventListener("DOMContentLoaded", () => {
         const password = document
             .getElementById("loginPassword")
             .value;
+
+        /* RECAPTCHA CHECK */
+
+        let captchaToken = "";
+
+        try {
+
+            captchaToken = window.grecaptcha
+                ? grecaptcha.getResponse()
+                : "";
+
+        } catch (error) {
+
+            console.error("reCAPTCHA error:", error);
+
+        }
+
+        if (!captchaToken) {
+
+            showMessage("Please complete the reCAPTCHA first.");
+
+            return;
+
+        }
 
         /* REQUIRED FIELDS */
 
@@ -602,21 +931,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 password === ADMIN_CREDENTIALS.password
             ) {
 
-                saveStorage(
-                    ADMIN_SESSION_KEY,
-                    true
-                );
-
-                saveStorage(
-                    CUSTOMER_SESSION_KEY,
-                    false
-                );
-
-                localStorage.removeItem(
-                    CUSTOMER_PROFILE_KEY
-                );
-
-                window.location.href = "admin.html";
+                requestOtp(ADMIN_CREDENTIALS.phone, completeAdminLogin);
 
                 return;
 
@@ -631,7 +946,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 password === CUSTOMER_CREDENTIALS.password
             ) {
 
-                loginCustomer({
+                requestOtp(CUSTOMER_CREDENTIALS.phone, () => loginCustomer({
 
                     id: "demo-customer",
 
@@ -641,7 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     contactNo: ""
 
-                });
+                }));
 
                 return;
 
@@ -682,7 +997,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 }
 
-                loginCustomer(matchedUser);
+                requestOtp(matchedUser.contactNo || "", () => loginCustomer(matchedUser));
 
                 return;
 
