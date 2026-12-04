@@ -1280,7 +1280,7 @@ const tourDrawerPackages = {
 
             "puerto-princesa-city-tour.jpg",
 
-            "honda-bay.jpg",
+            "honda-bay.png",
 
             "bakers-hill.jpg",
 
@@ -1359,15 +1359,15 @@ const tourDrawerPackages = {
 
         images: [
 
-            "elnido.jpg",
+            "biglagoon.jpg",
 
-            "big-lagoon.jpg",
+            "biglagoon1.jpg",
 
-            "secret-lagoon.jpg",
+            "secret-lagoon.png",
 
             "shimizu-island.jpg",
 
-            "seven-commandos-beach.jpg"
+            "seven-comandos-beach.jpg"
 
         ],
 
@@ -1440,15 +1440,15 @@ const tourDrawerPackages = {
 
         images: [
 
-            "coron.jpg",
+            "coron1.jpg",
 
-            "kayangan-lake.jpg",
+            "coron2.jpg",
 
-            "twin-lagoon.jpg",
+            "coron3.jpg",
 
-            "mount-tapyas.jpg",
+            "coron4.jpg",
 
-            "maquinit-hot-spring.jpg"
+            "coron5.jpg"
 
         ],
 
