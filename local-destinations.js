@@ -1296,93 +1296,7 @@ const tourDrawerPackages = {
             "Enjoy a 3-day and 2-night vacation in Puerto Princesa, Palawan. Explore the famous Underground River, discover popular city attractions, and experience the natural beauty and local culture of Puerto Princesa. This package is ideal for families, couples, friends, and group travelers.",
 
 
-        /* PACKAGE ITINERARY */
 
-        itinerary: [
-
-            {
-
-                day: "Day 1",
-
-                title: "Arrival and Puerto Princesa City Tour",
-
-                activities: [
-
-                    "Arrival at Puerto Princesa Airport",
-
-                    "Airport pick-up",
-
-                    "Hotel check-in",
-
-                    "Visit Baker's Hill",
-
-                    "Visit Mitra's Ranch",
-
-                    "Visit Plaza Cuartel",
-
-                    "Visit Immaculate Conception Cathedral",
-
-                    "Return to hotel",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 2",
-
-                title: "Underground River Tour",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Hotel pick-up",
-
-                    "Travel to Sabang",
-
-                    "Boat transfer",
-
-                    "Underground River exploration",
-
-                    "Lunch",
-
-                    "Return to Puerto Princesa City",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 3",
-
-                title: "Free Time and Departure",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Free time",
-
-                    "Souvenir shopping",
-
-                    "Hotel check-out",
-
-                    "Airport transfer",
-
-                    "Departure"
-
-                ]
-
-            }
-
-        ],
 
 
         /* PACKAGE INCLUSIONS */
@@ -1465,87 +1379,7 @@ const tourDrawerPackages = {
             "Experience a 3-day and 2-night tropical getaway in El Nido, Palawan. Discover breathtaking lagoons, white sand beaches, limestone cliffs, and crystal-clear waters through an exciting island hopping adventure. Enjoy a relaxing vacation surrounded by the natural beauty of El Nido.",
 
 
-        /* PACKAGE ITINERARY */
 
-        itinerary: [
-
-            {
-
-                day: "Day 1",
-
-                title: "Arrival and Hotel Check-in",
-
-                activities: [
-
-                    "Arrival in El Nido",
-
-                    "Transfer to accommodation",
-
-                    "Hotel check-in",
-
-                    "Free time at El Nido Town",
-
-                    "Explore nearby attractions",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 2",
-
-                title: "El Nido Island Hopping Tour A",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Proceed to island hopping area",
-
-                    "Visit Big Lagoon",
-
-                    "Visit Secret Lagoon",
-
-                    "Visit Shimizu Island",
-
-                    "Visit Seven Commandos Beach",
-
-                    "Lunch during island hopping",
-
-                    "Return to hotel",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 3",
-
-                title: "Free Time and Departure",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Free time",
-
-                    "Souvenir shopping",
-
-                    "Hotel check-out",
-
-                    "Departure"
-
-                ]
-
-            }
-
-        ],
 
 
         /* PACKAGE INCLUSIONS */
@@ -1626,91 +1460,7 @@ const tourDrawerPackages = {
             "Discover the beauty of Coron through a 3-day and 2-night island adventure. Explore scenic lakes, beautiful lagoons, coral gardens, and popular town attractions while enjoying the tropical atmosphere of Palawan. This package is suitable for travelers seeking relaxation, adventure, and unforgettable island experiences.",
 
 
-        /* PACKAGE ITINERARY */
 
-        itinerary: [
-
-            {
-
-                day: "Day 1",
-
-                title: "Arrival and Coron Town Tour",
-
-                activities: [
-
-                    "Arrival at Busuanga Airport",
-
-                    "Airport pick-up",
-
-                    "Hotel check-in",
-
-                    "Visit Mount Tapyas",
-
-                    "Visit Maquinit Hot Spring",
-
-                    "Explore Coron Town",
-
-                    "Return to hotel",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 2",
-
-                title: "Coron Island Hopping Tour",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Proceed to island hopping area",
-
-                    "Visit Kayangan Lake",
-
-                    "Visit Twin Lagoon",
-
-                    "Visit Coral Garden",
-
-                    "Beach exploration",
-
-                    "Lunch during island hopping",
-
-                    "Return to hotel",
-
-                    "Overnight stay"
-
-                ]
-
-            },
-
-            {
-
-                day: "Day 3",
-
-                title: "Free Time and Departure",
-
-                activities: [
-
-                    "Breakfast at the hotel",
-
-                    "Free time",
-
-                    "Hotel check-out",
-
-                    "Airport transfer",
-
-                    "Departure"
-
-                ]
-
-            }
-
-        ],
 
 
         /* PACKAGE INCLUSIONS */
@@ -1983,98 +1733,38 @@ function buildPackageDots() {
 ========================================== */
 
 function renderPackageItinerary(tour) {
-
-    const container =
-        document.getElementById("drawerItinerary");
-
+    const container = document.getElementById("drawerItinerary");
     if (!container) return;
-
-
     container.replaceChildren();
-
-
-    tour.itinerary.forEach(item => {
-
-
-        /* CREATE DAY CONTAINER */
-
-        const day =
-            document.createElement("div");
-
+    const template = document.getElementById("itinerary-" + selectedDrawerPackageId);
+    tour.itinerary = [];
+    if (!template) return;
+    template.content.querySelectorAll("[data-day]").forEach(source => {
+        const day = document.createElement("details");
         day.className = "package-itinerary-day";
-
-
-        /* DAY LABEL */
-
-        const label =
-            document.createElement("span");
-
+        const summary = document.createElement("summary");
+        const label = document.createElement("span");
         label.className = "itinerary-day-label";
-
-        label.textContent = item.day;
-
-
-        /* DAY TITLE */
-
-        const title =
-            document.createElement("h4");
-
-        title.textContent = item.title;
-
-
-        /* ACTIVITY LIST */
-
-        const activities =
-            document.createElement("ul");
-
-
-        item.activities.forEach(activity => {
-
-            const li =
-                document.createElement("li");
-
-
-            const icon =
-                document.createElement("i");
-
-            icon.className = "bi bi-check2";
-
-            icon.setAttribute(
-                "aria-hidden",
-                "true"
-            );
-
-
-            const text =
-                document.createElement("span");
-
-            text.textContent = activity;
-
-
-            li.append(icon, text);
-
-            activities.appendChild(li);
-
+        label.textContent = "Day " + source.dataset.day;
+        const arrow = document.createElement("i");
+        arrow.className = "bi bi-chevron-down itinerary-chevron";
+        arrow.setAttribute("aria-hidden", "true");
+        summary.append(label, arrow);
+        const content = document.createElement("div");
+        content.className = "itinerary-day-content";
+        content.append(...Array.from(source.childNodes, node => node.cloneNode(true)));
+        day.append(summary, content);
+        day.addEventListener("toggle", () => {
+            if (day.open) container.querySelectorAll("details[open]").forEach(other => {
+                if (other !== day) other.open = false;
+            });
         });
-
-
-        day.append(
-
-            label,
-
-            title,
-
-            activities
-
-        );
-
-
-        container.appendChild(day);
-
+        container.append(day);
+        tour.itinerary.push({day: label.textContent,
+            title: source.querySelector("h4")?.textContent.trim() || "",
+            activities: Array.from(source.querySelectorAll("li, p"), el => el.textContent.trim())});
     });
-
 }
-
 
 
 /* ==========================================
@@ -2594,7 +2284,7 @@ document.addEventListener("keydown", event => {
 
             ...drawer.querySelectorAll(
 
-                "button:not([disabled]), a[href]"
+                "button:not([disabled]), a[href], summary"
 
             )
 

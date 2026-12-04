@@ -1221,3 +1221,21 @@ body > footer.ppow-footer .footer-bottom p { color: #16365c; }
     .local-page .ppow-footer .footer-policy-links { gap: 5px; padding: 0 10px 20px; }
     .local-page .ppow-footer .footer-policy-links a { font-size: 11px; padding: 8px; }
 }
+
+/* DAILY ITINERARY ACCORDION */
+#drawerItinerary { display:grid; gap:10px; }
+#drawerItinerary .package-itinerary-day { padding:0; border:1px solid #dbe4ef; border-radius:12px; background:#fff; overflow:hidden; }
+#drawerItinerary summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 16px; cursor:pointer; list-style:none; background:#eaf2ff; color:#16365c; transition:background .2s; }
+#drawerItinerary summary::-webkit-details-marker { display:none; }
+#drawerItinerary summary::marker { content:""; }
+#drawerItinerary summary:hover { background:#facc15; }
+#drawerItinerary summary:focus-visible { outline:3px solid #2563eb; outline-offset:-3px; }
+#drawerItinerary .itinerary-day-label { color:#16365c; }
+#drawerItinerary .itinerary-chevron { transition:transform .2s; }
+#drawerItinerary details[open] .itinerary-chevron { transform:rotate(180deg); }
+#drawerItinerary .itinerary-day-content { padding:4px 16px 16px; }
+@media(prefers-reduced-motion:reduce){#drawerItinerary summary,#drawerItinerary .itinerary-chevron{transition:none;}}
+
+/* HTML itinerary activities */
+#drawerItinerary .itinerary-day-content li { display:list-item; list-style:disc; margin-left:20px; }
+#drawerItinerary .itinerary-day-content p { color:#526b89; line-height:1.7; }
