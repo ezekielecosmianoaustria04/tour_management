@@ -1141,9 +1141,9 @@ document.addEventListener("DOMContentLoaded", () => {
             summary.append(label, arrow);
             const detail = document.createElement("div");
             detail.className = "ibd-day-detail";
-            const day = template?.content.querySelector(`[data-day="${i + 1}"]`);
-            if (day) {
-                detail.append(...Array.from(day.cloneNode(true).childNodes));
+            const source = template?.content.querySelector(`[data-day="${i + 1}"]`);
+            if (source) {
+                detail.append(...Array.from(source.childNodes, node => node.cloneNode(true)));
             } else {
                 detail.textContent = "Schedule to be confirmed";
             }

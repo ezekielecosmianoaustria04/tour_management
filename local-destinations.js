@@ -2005,7 +2005,7 @@ function openTourDrawer(packageId) {
 
         bookingButton.href =
 
-            "hotelaccommodation1.html";
+            "bookinginformation.html";
 
     }
 

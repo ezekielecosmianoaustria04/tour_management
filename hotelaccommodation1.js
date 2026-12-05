@@ -1,21 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
-const $ = id => document.getElementById(id);
-    const headerSearchToggle = $("headerSearchToggle");
 
-    const headerSearchForm = $("headerSearchForm");
-
-    const headerSearchInput = $("home-location-search");
-
-    const headerSearchResults = $("home-search-results");
-
-    const mobileMenuToggle = $("mobileMenuToggle");
-
-    const mainNavigation = $("mainNavigation");
-
-    const customerAccountButton = $("customerAccountButton");
+    const $ = id => document.getElementById(id);
 
 
-    /* HEADER SEARCH DESTINATIONS */
+    /* ==========================================
+       HEADER ELEMENTS
+    ========================================== */
+
+    const searchToggle = $("headerSearchToggle");
+    const form = $("headerSearchForm");
+    const input = $("home-location-search");
+    const results = $("home-search-results");
+    const menu = $("mobileMenuToggle");
+    const nav = $("mainNavigation");
+
+
+    /* ==========================================
+       HEADER SEARCH DESTINATIONS
+    ========================================== */
 
     const destinations = [
 
@@ -38,94 +40,16 @@ const $ = id => document.getElementById(id);
         "Vietnam",
         "Japan"
 
-    ].map(name => ({
+    ];
 
-        name,
 
-        page: ["Vietnam", "Japan"].includes(name)
+    const page = name =>
+
+        ["Vietnam", "Japan"].includes(name)
 
             ? "beyond-philippines.html"
 
-            : "local-destinations.html"
-
-    }));
-
-
-    /* ==========================================
-       TOGGLE SEARCH
-    ========================================== */
-
-    function toggleHeaderSearch(open) {
-
-        headerSearchForm.hidden = !open;
-
-        headerSearchToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-
-        headerSearchToggle.querySelector("i").className =
-
-            open ? "bi bi-x-lg" : "bi bi-search";
-
-        if (open) {
-
-            toggleMobileMenu(false);
-
-            headerSearchInput.focus();
-
-            renderHeaderResults();
-
-        } else {
-
-            headerSearchResults.hidden = true;
-
-        }
-
-    }
-
-    headerSearchToggle.addEventListener("click", () => {
-
-        toggleHeaderSearch(headerSearchForm.hidden);
-
-    });
-
-
-    /* ==========================================
-       MOBILE MENU
-    ========================================== */
-
-    function toggleMobileMenu(open) {
-
-        mainNavigation.classList.toggle("open", open);
-        mainNavigation.classList.toggle("is-open", open);
-
-        mobileMenuToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
-
-        mobileMenuToggle.querySelector("i").className =
-
-            open ? "bi bi-x-lg" : "bi bi-list";
-
-        if (open) {
-
-            toggleHeaderSearch(false);
-
-        }
-
-    }
-
-    mobileMenuToggle.addEventListener("click", () => {
-
-        toggleMobileMenu(
-
-            !mainNavigation.classList.contains("open")
-
-        );
-
-    });
+            : "local-destinations.html";
 
 
     /* ==========================================
@@ -134,60 +58,144 @@ const $ = id => document.getElementById(id);
 
     function renderHeaderResults() {
 
-        const query = headerSearchInput.value
+        const q = input.value.trim().toLowerCase();
 
-            .trim()
+        results.replaceChildren();
 
-            .toLowerCase();
+        results.hidden = !q;
 
-        headerSearchResults.replaceChildren();
+        results.style.display = q ? "flex" : "none";
 
-        if (!query) {
+        if (!q) return;
 
-            headerSearchResults.hidden = true;
 
-            return;
+        const matches = destinations.filter(n =>
 
-        }
-
-        const matches = destinations.filter(destination =>
-
-            destination.name.toLowerCase().includes(query)
+            n.toLowerCase().includes(q)
 
         );
 
-        headerSearchResults.hidden = false;
 
         if (!matches.length) {
 
-            const message = document.createElement("p");
+            const p = document.createElement("p");
 
-            message.textContent = "No matching destinations.";
+            p.textContent = "No matching destinations.";
 
-
-            headerSearchResults.appendChild(message);
-
-            return;
+            results.append(p);
 
         }
 
-        matches.forEach(destination => {
 
-            const link = document.createElement("a");
+        matches.forEach(n => {
 
-            link.href = destination.page;
+            const a = document.createElement("a");
 
-            link.textContent = destination.name;
+            a.href = page(n);
 
+            a.textContent = n;
 
-
-            headerSearchResults.appendChild(link);
+            results.append(a);
 
         });
 
     }
 
-    headerSearchInput.addEventListener(
+
+    /* ==========================================
+       TOGGLE HEADER SEARCH
+    ========================================== */
+
+    function toggleSearch(open) {
+
+        form.hidden = !open;
+
+        searchToggle.setAttribute(
+
+            "aria-expanded",
+
+            String(open)
+
+        );
+
+
+        searchToggle.querySelector("i").className =
+
+            open ? "bi bi-x-lg" : "bi bi-search";
+
+
+        if (open) {
+
+            toggleMenu(false);
+
+            input.focus();
+
+            renderHeaderResults();
+
+        } else {
+
+            results.hidden = true;
+
+            results.style.display = "none";
+
+        }
+
+    }
+
+
+    /* ==========================================
+       MOBILE NAVIGATION
+    ========================================== */
+
+    function toggleMenu(open) {
+
+        nav.classList.toggle("open", open);
+
+        nav.classList.toggle("is-open", open);
+
+
+        menu.setAttribute(
+
+            "aria-expanded",
+
+            String(open)
+
+        );
+
+
+        menu.querySelector("i").className =
+
+            open ? "bi bi-x-lg" : "bi bi-list";
+
+
+        if (open) {
+
+            toggleSearch(false);
+
+        }
+
+    }
+
+
+    searchToggle.addEventListener("click", () => {
+
+        toggleSearch(form.hidden);
+
+    });
+
+
+    menu.addEventListener("click", () => {
+
+        toggleMenu(
+
+            !nav.classList.contains("open")
+
+        );
+
+    });
+
+
+    input.addEventListener(
 
         "input",
 
@@ -195,37 +203,37 @@ const $ = id => document.getElementById(id);
 
     );
 
-    headerSearchForm.addEventListener("submit", event => {
 
-        event.preventDefault();
+    /* ==========================================
+       SEARCH FORM SUBMISSION
+    ========================================== */
 
-        const query = headerSearchInput.value
+    form.addEventListener("submit", e => {
 
-            .trim()
+        e.preventDefault();
 
-            .toLowerCase();
+        const q = input.value.trim().toLowerCase();
 
-        if (!query) return;
+        if (!q) return;
 
-        const exact = destinations.find(destination =>
 
-            destination.name.toLowerCase() === query
+        const exact = destinations.find(n =>
 
-        );
-
-        const matches = destinations.filter(destination =>
-
-            destination.name.toLowerCase().includes(query)
+            n.toLowerCase() === q
 
         );
 
-        if (exact) {
 
-            window.location.href = exact.page;
+        const matches = destinations.filter(n =>
 
-        } else if (matches.length === 1) {
+            n.toLowerCase().includes(q)
 
-            window.location.href = matches[0].page;
+        );
+
+
+        if (exact || matches.length === 1) {
+
+            location.href = page(exact || matches[0]);
 
         } else {
 
@@ -240,29 +248,31 @@ const $ = id => document.getElementById(id);
        CLOSE SEARCH AND MOBILE MENU
     ========================================== */
 
-    document.addEventListener("click", event => {
+    document.addEventListener("click", e => {
 
-        if (!event.target.closest(".header-search-wrapper")) {
+        if (!e.target.closest(".header-search-wrapper")) {
 
-            toggleHeaderSearch(false);
+            toggleSearch(false);
 
         }
 
-        if (!event.target.closest(".ppow-header")) {
 
-            toggleMobileMenu(false);
+        if (!e.target.closest(".ppow-header")) {
+
+            toggleMenu(false);
 
         }
 
     });
 
-    document.addEventListener("keydown", event => {
 
-        if (event.key === "Escape") {
+    document.addEventListener("keydown", e => {
 
-            toggleHeaderSearch(false);
+        if (e.key === "Escape") {
 
-            toggleMobileMenu(false);
+            toggleSearch(false);
+
+            toggleMenu(false);
 
         }
 
@@ -275,6 +285,8 @@ const $ = id => document.getElementById(id);
 
     function updateCustomerAccount() {
 
+        const a = $("customerAccountButton");
+
         try {
 
             const loggedIn = JSON.parse(
@@ -285,6 +297,7 @@ const $ = id => document.getElementById(id);
 
             );
 
+
             const profile = JSON.parse(
 
                 localStorage.getItem(
@@ -293,35 +306,37 @@ const $ = id => document.getElementById(id);
 
             );
 
-            if (loggedIn === true) {
 
-                customerAccountButton.href =
+            a.href = loggedIn === true
 
-                    "customer-account.html";
+                ? "customer-account.html"
 
-                customerAccountButton.title =
+                : "login.html";
+
+
+            a.title = loggedIn === true
+
+                ? (
 
                     profile?.fullName ||
 
                     profile?.name ||
 
-                    "Customer Account";
+                    "Customer Account"
 
-            } else {
+                )
 
-                customerAccountButton.href = "login.html";
+                : "Login or Sign Up";
 
-                customerAccountButton.title = "Login or Sign Up";
 
-            }
+        } catch {
 
-        } catch (error) {
-
-            customerAccountButton.href = "login.html";
+            a.href = "login.html";
 
         }
 
     }
+
 
     window.addEventListener(
 
@@ -330,6 +345,7 @@ const $ = id => document.getElementById(id);
         updateCustomerAccount
 
     );
+
 
     window.addEventListener(
 
@@ -340,40 +356,422 @@ const $ = id => document.getElementById(id);
     );
 
 
+    updateCustomerAccount();
 
-updateCustomerAccount();
-const companies=["Palawan Seaside Hotel","Puerto Bay Resort","Wonder Garden Inn"];
-const rooms=[ ["standard","Standard Room",[0,1,2]], ["valued","Valued Room",[0,1]], ["deluxe","Deluxe Room",[1,2]], ["family","Family Room",[0,2]], ["twin","Twin Room",[1]], ["suite","Suite",[0]], ["garden","Garden Room",[2]], ["premier","Premier Room",[0,1]] ];
-const images={standard:["standard-room.jpg"],valued:["valued-room.jpg"],deluxe:["deluxe-room.jpg"],family:["family-room.jpg"],twin:["twin-room.jpg"],suite:["suite.jpg"],garden:["garden-room.jpg"],premier:["premier-room.jpg"]};
-let selected=rooms[0];
-const rate=3600;
-function show(id){for(const p of ["roomPage","companyPage"]) $(p).hidden=p!==id; if(id!=="roomPage") $("hotel-selection").scrollIntoView({block:"start"});}
-function card(label,photo,action){const node=$("cardTemplate").content.firstElementChild.cloneNode(true);node.querySelector("img").src=photo;node.querySelector("img").alt=label;node.querySelector(".tag").textContent=label;node.addEventListener("click",action);return node;}
-companies.forEach((name,i)=>$("companyFilter").add(new Option(name,i)));
-function renderRooms(){const f=$("companyFilter").value;const list=rooms.filter(r=>f==="all"||r[2].includes(Number(f)));$("roomCount").textContent=list.length+" room types available";$("roomGrid").replaceChildren(...list.map(r=>card(r[1],images[r[0]][0],()=>{selected=r;renderCompanies();})));show("roomPage");}
-function renderCompanies(){ $("selectedRoom").textContent=selected[1];const f=$("companyFilter").value;$("companyGrid").replaceChildren(...selected[2].filter(i=>f==="all"||i===Number(f)).map(i=>card(companies[i],images[selected[0]][0],()=>{bookHotel(i);})));show("companyPage");}
-function bookHotel(i) {
-    const discount = Math.round(rate * .15);
-    try {
-        sessionStorage.setItem("hotelBooking", JSON.stringify({
-            room: selected[1], hotel: companies[i],
-            roomRate: rate, hotelAmount: rate, discount,
-            total: rate - discount
-        }));
-        window.location.href = "hotelaccommodation.html";
-    } catch (error) {
-        alert("Unable to save hotel selection. Please try again.");
+
+    /* ==========================================
+       READ HOTEL COMPANIES FROM HTML
+
+       EDIT COMPANY PICTURES IN:
+       hotelaccommodation1.html
+
+       <template id="companyCatalog">
+    ========================================== */
+
+    const companies = Array.from(
+
+        $("companyCatalog")
+            .content
+            .querySelectorAll("[data-company]"),
+
+        el => ({
+
+            id: el.dataset.company,
+
+            name: el.querySelector("span")
+                .textContent.trim(),
+
+            photo: el.querySelector("img")
+                .getAttribute("src")
+
+        })
+
+    );
+
+
+    /* ==========================================
+       READ ROOM TYPES FROM HTML
+
+       EDIT ROOM PICTURES IN:
+       hotelaccommodation1.html
+
+       <template id="roomCatalog">
+    ========================================== */
+
+    const rooms = Array.from(
+
+        $("roomCatalog")
+            .content
+            .querySelectorAll("[data-room]"),
+
+        el => ({
+
+            id: el.dataset.room,
+
+            name: el.querySelector("span")
+                .textContent.trim(),
+
+            photo: el.querySelector("img")
+                .getAttribute("src"),
+
+            companies: el.dataset.companies
+
+                .split(",")
+
+                .map(s => s.trim())
+
+        })
+
+    );
+
+
+    /* ==========================================
+       SELECTED ROOM AND HOTEL RATE
+    ========================================== */
+
+    let selected = null;
+
+    const rate = 3600;
+
+
+    /* ==========================================
+       PAGE NAVIGATION
+    ========================================== */
+
+    function show(id) {
+
+        for (const p of ["roomPage", "companyPage"]) {
+
+            $(p).hidden = p !== id;
+
+        }
+
+
+        if (id === "companyPage") {
+
+            $("hotel-selection").scrollIntoView({
+
+                block: "start"
+
+            });
+
+        }
+
     }
-}
-$("companyFilter").addEventListener("change", renderRooms);
-$("backRooms").addEventListener("click", renderRooms);
-renderRooms();
-    document.querySelectorAll(".company-logo img, .customer-avatar-btn img").forEach(image => {
-        const fallback = () => {
-            image.hidden = true;
-            if (image.nextElementSibling) image.nextElementSibling.hidden = false;
-        };
-        image.addEventListener("error", fallback);
-        if (image.complete && !image.naturalWidth) fallback();
+
+
+    /* ==========================================
+       CREATE ROOM AND COMPANY CARDS
+    ========================================== */
+
+    function card(label, photo, action) {
+
+        const node = $("cardTemplate")
+
+            .content
+
+            .firstElementChild
+
+            .cloneNode(true);
+
+
+        const img = node.querySelector("img");
+
+        img.alt = label;
+
+
+        /* IMAGE FALLBACK */
+
+        img.addEventListener("error", () => {
+
+            img.hidden = true;
+
+
+            const fallback = document.createElement("span");
+
+            fallback.className = "photo-unavailable";
+
+            fallback.textContent = "Photo unavailable";
+
+            img.after(fallback);
+
+        }, {
+
+            once: true
+
+        });
+
+
+        /* LOAD IMAGE FROM HTML */
+
+        img.src = photo;
+
+
+        /* ROOM OR HOTEL NAME */
+
+        node.querySelector(".tag").textContent = label;
+
+
+        /* CARD CLICK ACTION */
+
+        node.addEventListener("click", action);
+
+
+        return node;
+
+    }
+
+
+    /* ==========================================
+       HOTEL COMPANY FILTER
+    ========================================== */
+
+    companies.forEach(c => {
+
+        $("companyFilter").add(
+
+            new Option(c.name, c.id)
+
+        );
+
     });
+
+
+    /* ==========================================
+       DISPLAY AVAILABLE ROOMS
+    ========================================== */
+
+    function renderRooms() {
+
+        const f = $("companyFilter").value;
+
+
+        const list = rooms.filter(r =>
+
+            f === "all" ||
+
+            r.companies.includes(f)
+
+        );
+
+
+        /* DISPLAY ROOM COUNT */
+
+        $("roomCount").textContent =
+
+            list.length + " room types available";
+
+
+        /* DISPLAY ROOM CARDS */
+
+        $("roomGrid").replaceChildren(
+
+            ...list.map(r =>
+
+                card(
+
+                    r.name,
+
+                    r.photo,
+
+                    () => {
+
+                        selected = r;
+
+                        renderCompanies();
+
+                    }
+
+                )
+
+            )
+
+        );
+
+
+        show("roomPage");
+
+    }
+
+
+    /* ==========================================
+       DISPLAY AVAILABLE HOTEL COMPANIES
+    ========================================== */
+
+    function renderCompanies() {
+
+        if (!selected) return;
+
+
+        /* SELECTED ROOM NAME */
+
+        $("selectedRoom").textContent = selected.name;
+
+
+        const f = $("companyFilter").value;
+
+
+        /* DISPLAY HOTEL COMPANY CARDS */
+
+        $("companyGrid").replaceChildren(
+
+            ...companies
+
+                .filter(c =>
+
+                    selected.companies.includes(c.id) &&
+
+                    (f === "all" || f === c.id)
+
+                )
+
+                .map(c =>
+
+                    card(
+
+                        c.name,
+
+                        c.photo,
+
+                        () => bookHotel(c)
+
+                    )
+
+                )
+
+        );
+
+
+        show("companyPage");
+
+    }
+
+
+    /* ==========================================
+       SAVE SELECTED HOTEL AND ROOM
+    ========================================== */
+
+    function bookHotel(company) {
+
+        const discount = Math.round(rate * .15);
+
+
+        try {
+
+            sessionStorage.setItem(
+
+                "hotelBooking",
+
+                JSON.stringify({
+
+                    room: selected.name,
+
+                    hotel: company.name,
+
+                    roomRate: rate,
+
+                    hotelAmount: rate,
+
+                    discount,
+
+                    total: rate - discount
+
+                })
+
+            );
+
+
+            /* PROCEED TO HOTEL DETAILS PAGE */
+
+            location.href = "hotelaccommodation.html";
+
+
+        } catch {
+
+            alert(
+
+                "Unable to save hotel selection. Please try again."
+
+            );
+
+        }
+
+    }
+
+
+    /* ==========================================
+       HOTEL FILTER EVENT
+    ========================================== */
+
+    $("companyFilter").addEventListener(
+
+        "change",
+
+        renderRooms
+
+    );
+
+
+    /* ==========================================
+       BACK TO ROOMS BUTTON
+    ========================================== */
+
+    $("backRooms").addEventListener(
+
+        "click",
+
+        renderRooms
+
+    );
+
+
+    /* ==========================================
+       INITIALIZE ROOM DISPLAY
+    ========================================== */
+
+    renderRooms();
+
+
+    /* ==========================================
+       COMPANY LOGO AND CUSTOMER AVATAR FALLBACK
+    ========================================== */
+
+    document.querySelectorAll(
+
+        ".company-logo img, .customer-avatar-btn img"
+
+    ).forEach(img => {
+
+
+        const fallback = () => {
+
+            img.hidden = true;
+
+
+            if (img.nextElementSibling) {
+
+                img.nextElementSibling.hidden = false;
+
+            }
+
+        };
+
+
+        img.addEventListener(
+
+            "error",
+
+            fallback
+
+        );
+
+
+        if (img.complete && !img.naturalWidth) {
+
+            fallback();
+
+        }
+
+    });
+
 });
