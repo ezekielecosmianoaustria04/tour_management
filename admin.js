@@ -258,7 +258,10 @@ const DESTINATIONS_DATA = [
 let currentTourCategoryFilter = "Tour Only";
 let currentBookingSubTab = "guests";
 let currentDestFilter = "All";
-let stagedFivePics = [];
+const MAX_PACKAGE_PICS = 10;
+const MAX_ITINERARY_DAYS = 30;
+let stagedPics = []; // {kind:'existing', id, url} or {kind:'new', file, preview}
+let draftItinerary = []; // {title, description}
 let stagedHotelCompanyPic = "";
 let stagedHotelBedPic = "";
 
@@ -282,17 +285,189 @@ function writeLS(key, val) {
   }
 }
 
+/* Tour packages now come from MySQL (/tour_laravel/public/api/packages).
+   toursCache keeps the dashboard and table code working. */
+let toursCache = [];
+let countriesCache = [];
+
 function getTours() {
-  const data = readLS(STORAGE_KEYS.tours, null);
-  if (!Array.isArray(data) || data.length === 0) {
-    writeLS(STORAGE_KEYS.tours, DEFAULT_TOURS);
-    return [...DEFAULT_TOURS];
+  return toursCache;
+}
+
+function escHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const SERVER_DOWN_MSG =
+  "Server error. Open this page from http://localhost/tour_management/admin.html with XAMPP running.";
+
+/* Reads the server reply. If it is not JSON (a PHP warning or error),
+   the first part of that text is shown so the real cause is visible. */
+async function readJson(res) {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    console.error("Server reply was not JSON:", text);
+    return {
+      success: false,
+      message: "Server returned an error: " + plain.slice(0, 300),
+    };
   }
-  return data.map((item) => ({
-    ...item,
-    enabled: item.enabled !== false,
-    photos: Array.isArray(item.photos) ? item.photos : [],
-  }));
+}
+
+async function apiGet(url) {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    return await readJson(res);
+  } catch (err) {
+    console.error("API error:", err);
+    return { success: false, message: SERVER_DOWN_MSG };
+  }
+}
+
+async function apiPost(url, body) {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    return await readJson(res);
+  } catch (err) {
+    console.error("API error:", err);
+    return { success: false, message: SERVER_DOWN_MSG };
+  }
+}
+
+async function apiPostForm(url, formData) {
+  try {
+    const res = await fetch(url, { method: "POST", body: formData });
+    return await readJson(res);
+  } catch (err) {
+    console.error("API error:", err);
+    return { success: false, message: SERVER_DOWN_MSG };
+  }
+}
+
+async function loadPackages() {
+  const data = await apiGet("/tour_laravel/public/api/packages");
+  if (!data.success) {
+    console.warn(data.message);
+    return;
+  }
+  toursCache = data.packages.map((p) => {
+    const images = Array.isArray(p.images) ? p.images : [];
+    return {
+      id: String(p.id),
+      category: p.category,
+      name: p.name,
+      location: p.location || "",
+      country_id: p.country_id ? String(p.country_id) : "",
+      country_name: p.country_name || "",
+      destination:
+        p.category === "Beyond the Philippines"
+          ? p.country_name || "-"
+          : p.location || "-",
+      price: Number(p.price),
+      description: p.description || "",
+      enabled: Boolean(p.enabled),
+      inclusions: Array.isArray(p.inclusions) ? p.inclusions : [],
+      exclusions: Array.isArray(p.exclusions) ? p.exclusions : [],
+      itinerary: Array.isArray(p.itinerary) ? p.itinerary : [],
+      images,
+      photos: images.map((img) => img.url),
+    };
+  });
+}
+
+async function loadCountries() {
+  const data = await apiGet("/tour_laravel/public/api/countries");
+  countriesCache = data.success ? data.countries : [];
+  const sel = document.getElementById("tourCountrySelect");
+  if (!sel) return;
+  const keep = sel.value;
+  sel.innerHTML =
+    `<option value="">-- Choose country --</option>` +
+    countriesCache
+      .map((c) => `<option value="${c.id}">${escHtml(c.name)}</option>`)
+      .join("");
+  sel.value = keep;
+}
+
+function splitLines(text) {
+  return String(text || "")
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function syncItineraryDaysSelect() {
+  const sel = document.getElementById("itineraryDaysSelect");
+  const label = document.getElementById("itineraryNightsLabel");
+  const n = draftItinerary.length;
+  if (sel) sel.value = String(n);
+  if (label) {
+    label.textContent = `${n} Day${n === 1 ? "" : "s"} / ${Math.max(n - 1, 0)} Night${n - 1 === 1 ? "" : "s"}`;
+  }
+}
+
+function populateItineraryDaysSelect() {
+  const sel = document.getElementById("itineraryDaysSelect");
+  if (!sel) return;
+  let opts = '<option value="0">-- Select number of days --</option>';
+  for (let d = 1; d <= MAX_ITINERARY_DAYS; d++) {
+    opts += `<option value="${d}">${d} Day${d === 1 ? "" : "s"} / ${d - 1} Night${d - 1 === 1 ? "" : "s"}</option>`;
+  }
+  sel.innerHTML = opts;
+}
+
+function renderDraftLists() {
+  const itEl = document.getElementById("itineraryList");
+  if (itEl) {
+    itEl.innerHTML = draftItinerary
+      .map(
+        (d, i) => `
+          <div class="day-row">
+            <div class="day-label">Day ${i + 1}</div>
+            <div class="day-fields">
+              <input type="text" data-list="itt" data-idx="${i}"
+                value="${escHtml(d.title)}" placeholder="Day title, e.g. Arrival in Osaka" />
+              <textarea rows="3" data-list="itd" data-idx="${i}"
+                placeholder="One detail per line. Each line shows as a bullet.">${escHtml(d.description)}</textarea>
+            </div>
+          </div>`,
+      )
+      .join("");
+  }
+  syncItineraryDaysSelect();
+}
+
+function resetTourForm() {
+  document.getElementById("tourCrudForm")?.reset();
+  document.getElementById("editingTourId").value = "";
+  document.getElementById("tourFormHeading").textContent = "Add New Tour Package";
+  document.getElementById("cancelTourEditBtn").hidden = true;
+  stagedPics = [];
+  document.getElementById("tourInclusionsInput").value = "";
+  document.getElementById("tourExclusionsInput").value = "";
+  draftItinerary = [];
+  renderDraftLists();
+  renderTourFivePicsPreview();
+}
+
+/* Beyond the Philippines uses a country dropdown; the others use a text destination */
+function updateTourFormFields() {
+  const isBtP = currentTourCategoryFilter === "Beyond the Philippines";
+  const cf = document.getElementById("countryField");
+  const df = document.getElementById("destField");
+  if (cf) cf.hidden = !isBtP;
+  if (df) df.hidden = isBtP;
 }
 
 function getGuests() {
@@ -360,14 +535,18 @@ function fileToDataUrl(file) {
 function renderTourFivePicsPreview() {
   const countEl = document.getElementById("tourFivePicsCount");
   const stripEl = document.getElementById("tourFivePicsPreview");
-  if (countEl) countEl.textContent = `${stagedFivePics.length} / 5 pics`;
+  if (countEl) countEl.textContent = `${stagedPics.length} / ${MAX_PACKAGE_PICS} pics`;
   if (!stripEl) return;
 
-  stripEl.innerHTML = stagedFivePics
-    .map(
-      (src) =>
-        `<img src="${src}" alt="Attached tour pic" class="pic-thumb-item" onerror="this.src='discover.jpg'">`,
-    )
+  stripEl.innerHTML = stagedPics
+    .map((pic, i) => {
+      const src = pic.kind === "existing" ? pic.url : pic.preview;
+      return `
+      <div class="pic-thumb-wrap">
+        <img src="${escHtml(src)}" alt="Package picture" class="pic-thumb-item" onerror="this.src='discover.jpg'">
+        <button type="button" class="pic-remove-btn" data-remove-pic="${i}" title="Remove picture">&times;</button>
+      </div>`;
+    })
     .join("");
 }
 
@@ -418,6 +597,8 @@ function syncTourCategorySelection(category) {
   if (labelEl) {
     labelEl.textContent = currentTourCategoryFilter;
   }
+
+  updateTourFormFields();
 }
 
 function switchView(viewName) {
@@ -771,7 +952,7 @@ function renderToursCrud() {
     list.length > 0
       ? list
           .map((t) => {
-            const pics = Array.isArray(t.photos) ? t.photos.slice(0, 5) : [];
+            const pics = t.photos.slice(0, MAX_PACKAGE_PICS);
             const thumbsHtml = pics.length
               ? `
                 <div class="table-thumb-row">
@@ -779,27 +960,28 @@ function renderToursCrud() {
                     .slice(0, 3)
                     .map(
                       (src) =>
-                        `<img src="${src}" alt="${t.name}" class="table-thumb-img" onerror="this.src='discover.jpg'">`,
+                        `<img src="${escHtml(src)}" alt="${escHtml(t.name)}" class="table-thumb-img" onerror="this.src='discover.jpg'">`,
                     )
                     .join("")}
-                  <span class="table-thumb-more">${pics.length}/5</span>
+                  <span class="table-thumb-more">${pics.length}/${MAX_PACKAGE_PICS}</span>
                 </div>
               `
-              : `<span style="color:#9ca3af;font-size:11.5px;">0/5 pics</span>`;
+              : `<span style="color:#9ca3af;font-size:11.5px;">0/${MAX_PACKAGE_PICS} pics</span>`;
 
             return `
             <tr class="${t.enabled ? "" : "row-disabled"}">
               <td>
-                <strong>${t.name}</strong>
-                <br><small style="color:#6b7280">${t.description}</small>
+                <strong>${escHtml(t.name)}</strong>
+                <br><small style="color:#6b7280">${escHtml(t.description)}</small>
               </td>
               <td>${thumbsHtml}</td>
-              <td>${t.destination}</td>
+              <td>${escHtml(t.destination)}</td>
               <td><strong>${formatPeso(t.price)}</strong></td>
               <td>${renderStatusDot(t.enabled)}</td>
               <td>
                 <div class="action-mini-group">
                   <button type="button" class="mini-btn-edit" data-edit-tour="${t.id}">Edit</button>
+                  <button type="button" class="mini-btn-delete" data-delete-tour="${t.id}">Delete</button>
                   <button
                     type="button"
                     class="${t.enabled ? "mini-btn-toggle-disable" : "mini-btn-toggle-enable"}"
@@ -1422,7 +1604,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderAllSubViews();
     });
 
-  // Tours Category Tabs & Attach 5pics
+  // Tours category tabs
   document.querySelectorAll("#tourCategoryTabs .pill-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       syncTourCategorySelection(tab.dataset.tourCat);
@@ -1431,108 +1613,174 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document
+    .getElementById("tourSearchInput")
+    ?.addEventListener("input", renderToursCrud);
+
+  // Pictures: up to 10 per package (kept old ones + new uploads)
+  document
     .getElementById("tourFivePicsInput")
-    ?.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 5);
-      const converted = await Promise.all(files.map(fileToDataUrl));
-      stagedFivePics = converted;
+    ?.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      const room = Math.max(MAX_PACKAGE_PICS - stagedPics.length, 0);
+      if (files.length > room) {
+        alert(`You can attach up to ${MAX_PACKAGE_PICS} pictures only. ${room} more allowed.`);
+      }
+      files.slice(0, room).forEach((file) => {
+        stagedPics.push({ kind: "new", file, preview: URL.createObjectURL(file) });
+      });
+      e.target.value = "";
       renderTourFivePicsPreview();
     });
 
   document
-    .getElementById("tourSearchInput")
-    ?.addEventListener("input", renderToursCrud);
+    .getElementById("tourFivePicsPreview")
+    ?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-pic]");
+      if (!btn) return;
+      stagedPics.splice(Number(btn.dataset.removePic), 1);
+      renderTourFivePicsPreview();
+    });
 
-  document.getElementById("tourCrudForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const editId = document.getElementById("editingTourId").value;
-    const destination = document.getElementById("tourDestInput").value.trim();
-    const name = document.getElementById("tourNameInput").value.trim();
-    const price = Number(document.getElementById("tourPriceInput").value);
-    const description = document.getElementById("tourDescInput").value.trim();
-    if (!name || !destination || !description) return;
+  const tourForm = document.getElementById("tourCrudForm");
 
-    const assignedCategory = currentTourCategoryFilter;
-    const list = getTours();
+  // Inclusions / exclusions / itinerary: typing updates the draft
+  tourForm?.addEventListener("input", (e) => {
+    const t = e.target;
+    const idx = Number(t.dataset.idx);
+    if (t.dataset.list === "itt" && draftItinerary[idx]) draftItinerary[idx].title = t.value;
+    else if (t.dataset.list === "itd" && draftItinerary[idx]) draftItinerary[idx].description = t.value;
+  });
 
-    if (editId) {
-      const idx = list.findIndex((x) => x.id === editId);
-      if (idx !== -1) {
-        list[idx] = {
-          ...list[idx],
-          name,
-          destination,
-          price,
-          description,
-          photos:
-            stagedFivePics.length > 0 ? stagedFivePics : list[idx].photos || [],
-        };
+
+  document
+    .getElementById("itineraryDaysSelect")
+    ?.addEventListener("change", (e) => {
+      const n = Number(e.target.value);
+      if (n < draftItinerary.length) {
+        const hasText = draftItinerary
+          .slice(n)
+          .some((d) => d.title.trim() || d.description.trim());
+        if (hasText && !confirm("Some days with details will be removed. Continue?")) {
+          syncItineraryDaysSelect();
+          return;
+        }
       }
-    } else {
-      list.unshift({
-        id: "t-" + Date.now(),
-        category: assignedCategory,
-        name,
-        destination,
-        price,
-        enabled: true,
-        description,
-        photos: stagedFivePics.slice(0, 5),
-      });
-    }
+      while (draftItinerary.length < n) {
+        draftItinerary.push({ title: "", description: "" });
+      }
+      draftItinerary.length = n;
+      renderDraftLists();
+    });
 
-    writeLS(STORAGE_KEYS.tours, list);
-    document.getElementById("editingTourId").value = "";
-    document.getElementById("tourFormHeading").textContent =
-      "Add New Tour Package";
-    document.getElementById("cancelTourEditBtn").hidden = true;
-    stagedFivePics = [];
-    renderTourFivePicsPreview();
-    e.target.reset();
+  tourForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const saveBtn = document.getElementById("saveTourBtn");
+    const category = currentTourCategoryFilter;
+    const isBtP = category === "Beyond the Philippines";
+    const name = document.getElementById("tourNameInput").value.trim();
+    const priceRaw = document.getElementById("tourPriceInput").value;
+    const price = Number(priceRaw);
+    const description = document.getElementById("tourDescInput").value.trim();
+    const location = document.getElementById("tourDestInput").value.trim();
+    const countryId = document.getElementById("tourCountrySelect").value;
+
+    if (name.length < 2) return alert("Please enter the package name.");
+    if (priceRaw === "" || price < 0) return alert("Please enter a valid price.");
+    if (!description) return alert("Please enter the description.");
+    if (isBtP && !countryId) return alert("Please choose a country.");
+    if (!isBtP && !location) return alert("Please enter the destination.");
+    if (stagedPics.length === 0) return alert("Please attach at least one picture.");
+
+    const fd = new FormData();
+    fd.append("id", document.getElementById("editingTourId").value || "0");
+    fd.append("category", category);
+    fd.append("name", name);
+    fd.append("price", priceRaw);
+    fd.append("description", description);
+    if (isBtP) fd.append("country_id", countryId);
+    else fd.append("location", location);
+
+    splitLines(document.getElementById("tourInclusionsInput").value)
+      .forEach((s) => fd.append("inclusions[]", s));
+    splitLines(document.getElementById("tourExclusionsInput").value)
+      .forEach((s) => fd.append("exclusions[]", s));
+    for (let i = 0; i < draftItinerary.length; i++) {
+      if (!draftItinerary[i].title.trim()) {
+        return alert(`Please enter the title for Day ${i + 1}.`);
+      }
+    }
+    draftItinerary.forEach((d) => {
+      fd.append("itinerary_title[]", d.title.trim());
+      fd.append("itinerary_desc[]", d.description.trim());
+    });
+
+    stagedPics.forEach((pic) => {
+      if (pic.kind === "existing") fd.append("keep_image_ids[]", pic.id);
+    });
+    stagedPics.forEach((pic) => {
+      if (pic.kind === "new") fd.append("pics[]", pic.file);
+    });
+
+    saveBtn.disabled = true;
+    const res = await apiPostForm("/tour_laravel/public/api/packages/save", fd);
+    saveBtn.disabled = false;
+    if (!res.success) return alert(res.message || "Could not save the package.");
+
+    resetTourForm();
+    await loadPackages();
     renderDashboard();
     renderToursCrud();
   });
 
   document
     .getElementById("cancelTourEditBtn")
-    ?.addEventListener("click", () => {
-      document.getElementById("editingTourId").value = "";
-      document.getElementById("tourFormHeading").textContent =
-        "Add New Tour Package";
-      document.getElementById("cancelTourEditBtn").hidden = true;
-      stagedFivePics = [];
-      renderTourFivePicsPreview();
-      document.getElementById("tourCrudForm")?.reset();
+    ?.addEventListener("click", resetTourForm);
+
+  document
+    .getElementById("toursCrudTbody")
+    ?.addEventListener("click", async (e) => {
+      const editBtn = e.target.closest("[data-edit-tour]");
+      const toggleBtn = e.target.closest("[data-toggle-tour]");
+      const deleteBtn = e.target.closest("[data-delete-tour]");
+
+      if (editBtn) {
+        const pkg = getTours().find((x) => x.id === editBtn.dataset.editTour);
+        if (!pkg) return;
+        document.getElementById("editingTourId").value = pkg.id;
+        document.getElementById("tourDestInput").value = pkg.location;
+        document.getElementById("tourNameInput").value = pkg.name;
+        document.getElementById("tourPriceInput").value = pkg.price;
+        document.getElementById("tourDescInput").value = pkg.description;
+        document.getElementById("tourCountrySelect").value = pkg.country_id;
+        stagedPics = pkg.images.map((img) => ({ kind: "existing", id: img.id, url: img.url }));
+        document.getElementById("tourInclusionsInput").value = pkg.inclusions.join("\n");
+        document.getElementById("tourExclusionsInput").value = pkg.exclusions.join("\n");
+        draftItinerary = pkg.itinerary.map((d) => ({ title: d.title, description: d.description }));
+        renderDraftLists();
+        renderTourFivePicsPreview();
+        document.getElementById("tourFormHeading").textContent = "Edit Tour Package";
+        document.getElementById("cancelTourEditBtn").hidden = false;
+        tourForm?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (deleteBtn) {
+        const pkg = getTours().find((x) => x.id === deleteBtn.dataset.deleteTour);
+        if (!pkg) return;
+        if (!confirm(`Delete "${pkg.name}"? This also removes its pictures.`)) return;
+        const res = await apiPost("/tour_laravel/public/api/packages/delete", { id: Number(pkg.id) });
+        if (!res.success) return alert(res.message);
+        if (document.getElementById("editingTourId").value === pkg.id) resetTourForm();
+        await loadPackages();
+        renderDashboard();
+        renderToursCrud();
+      } else if (toggleBtn) {
+        const res = await apiPost("/tour_laravel/public/api/packages/toggle", {
+          id: Number(toggleBtn.dataset.toggleTour),
+        });
+        if (!res.success) return alert(res.message);
+        await loadPackages();
+        renderDashboard();
+        renderToursCrud();
+      }
     });
-
-  document.getElementById("toursCrudTbody")?.addEventListener("click", (e) => {
-    const editBtn = e.target.closest("[data-edit-tour]");
-    const toggleBtn = e.target.closest("[data-toggle-tour]");
-
-    if (editBtn) {
-      const pkg = getTours().find((x) => x.id === editBtn.dataset.editTour);
-      if (!pkg) return;
-      document.getElementById("editingTourId").value = pkg.id;
-      document.getElementById("tourDestInput").value = pkg.destination;
-      document.getElementById("tourNameInput").value = pkg.name;
-      document.getElementById("tourPriceInput").value = pkg.price;
-      document.getElementById("tourDescInput").value = pkg.description;
-      stagedFivePics = Array.isArray(pkg.photos) ? pkg.photos.slice(0, 5) : [];
-      renderTourFivePicsPreview();
-      document.getElementById("tourFormHeading").textContent =
-        "Edit Tour Package";
-      document.getElementById("cancelTourEditBtn").hidden = false;
-    } else if (toggleBtn) {
-      const updated = getTours().map((pkg) =>
-        pkg.id === toggleBtn.dataset.toggleTour
-          ? { ...pkg, enabled: !pkg.enabled }
-          : pkg,
-      );
-      writeLS(STORAGE_KEYS.tours, updated);
-      renderDashboard();
-      renderToursCrud();
-    }
-  });
 
   // Hotel Accommodation CRUD + Company & Bed Picture Uploads
   document
@@ -1758,29 +2006,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
   // Auth gate & Logout / Reset
+  // Login is handled by login.html (checked on the server).
   document.getElementById("adminGateForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const em = document.getElementById("gateEmail")?.value.trim().toLowerCase();
-    const pw = document.getElementById("gatePassword")?.value.trim();
-    const err = document.getElementById("gateError");
-    if (em === "jeannyveve.cusi@yahoo.com" && pw === "admin123") {
-      if (err) err.hidden = true;
-      setAuthUnlocked(true);
-    } else if (err) {
-      err.textContent = "Invalid email or password.";
-      err.hidden = false;
-    }
+    window.location.replace("login.html");
   });
 
   document
     .getElementById("gateQuickBtn")
-    ?.addEventListener("click", () => setAuthUnlocked(true));
+    ?.addEventListener("click", () => window.location.replace("login.html"));
+
+  // Logout ends the server session, then goes back to login.html
+  const logoutAdmin = async () => {
+    try {
+      await fetch("/tour_laravel/public/api/logout", { method: "POST" });
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+    writeLS(STORAGE_KEYS.session, false);
+    window.location.replace("login.html");
+  };
+
   document
     .getElementById("sidebarLogoutBtn")
-    ?.addEventListener("click", () => setAuthUnlocked(false));
+    ?.addEventListener("click", logoutAdmin);
   document
     .getElementById("settingsSignOutBtn")
-    ?.addEventListener("click", () => setAuthUnlocked(false));
+    ?.addEventListener("click", logoutAdmin);
 
   document
     .getElementById("restoreAllDemoDataBtn")
@@ -1795,7 +2047,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   syncTourCategorySelection("Tour Only");
   renderTourFivePicsPreview();
+  populateItineraryDaysSelect();
+  renderDraftLists();
   renderHotelPicPreviews();
-  const isLoggedIn = Boolean(readLS(STORAGE_KEYS.session, true));
-  setAuthUnlocked(isLoggedIn);
+  checkServerSession();
 });
+
+/* Ask the PHP server if an ADMIN is logged in. If not, go to login.html. */
+async function checkServerSession() {
+  try {
+    const res = await fetch("/tour_laravel/public/api/session", { cache: "no-store" });
+    const data = await res.json();
+
+    if (data.logged_in && data.role === "admin") {
+      setAuthUnlocked(true);
+      loadCountries();
+      loadPackages().then(() => {
+        renderDashboard();
+        renderToursCrud();
+      });
+    } else {
+      window.location.replace("login.html");
+    }
+  } catch (err) {
+    console.error("Session check error:", err);
+    window.location.replace("login.html");
+  }
+}
+

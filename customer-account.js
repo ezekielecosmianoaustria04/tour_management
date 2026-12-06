@@ -1960,6 +1960,7 @@
 
         sessionStorage.removeItem("currentCustomer");
 
+        fetch("/tour_laravel/public/api/logout", { method: "POST" }).catch(() => {});
         localStorage.removeItem("ppowCustomerLoggedIn_v1");
 
         window.location.replace("./login.html");
